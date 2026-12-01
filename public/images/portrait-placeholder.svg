@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-labelledby="portrait-placeholder-title">
+  <title id="portrait-placeholder-title">Editorial portrait placeholder frame for Antara Das Green</title>
+  <rect width="800" height="1000" fill="#edeae1" />
+  <rect x="36" y="36" width="728" height="928" fill="none" stroke="#c5c1b6" stroke-width="1.5" />
+
+  <!-- Corner registration marks -->
+  <g stroke="#706e66" stroke-width="1.5" fill="none">
+    <path d="M56 80 V56 H80" />
+    <path d="M720 56 H744 V80" />
+    <path d="M56 920 V944 H80" />
+    <path d="M720 944 H744 V920" />
+  </g>
+
+  <!-- Minimalist architectural framing -->
+  <line x1="160" y1="380" x2="640" y2="380" stroke="#d6d3ca" stroke-width="1" />
+  <line x1="160" y1="620" x2="640" y2="620" stroke="#d6d3ca" stroke-width="1" />
+
+  <!-- Centered bold serif monogram -->
+  <text
+    x="400"
+    y="525"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="112"
+    font-weight="700"
+    letter-spacing="6"
+    fill="#141413"
+  >ADG</text>
+
+  <!-- Minimalist placeholder metadata -->
+  <text
+    x="400"
+    y="868"
+    text-anchor="middle"
+    font-family="'IBM Plex Sans', system-ui, -apple-system, sans-serif"
+    font-size="18"
+    font-weight="500"
+    letter-spacing="4"
+    fill="#52514b"
+  >PORTRAIT PLACEHOLDER</text>
+  <text
+    x="400"
+    y="900"
+    text-anchor="middle"
+    font-family="'IBM Plex Sans', system-ui, -apple-system, sans-serif"
+    font-size="15"
+    letter-spacing="3"
+    fill="#706e66"
+  >4 : 5</text>
+</svg>

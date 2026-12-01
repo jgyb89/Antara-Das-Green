@@ -1,0 +1,55 @@
+@layer reset, tokens, base, layout, components, utilities;
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* Palette — Archival Ivory & Ink */
+    --color-bg: #faf9f6;
+    --color-surface: #f2efe7;
+    --color-surface-elevated: #ffffff;
+    --color-ink: #141413;
+    --color-muted: #52514b;
+    --color-border: #d6d3ca;
+    --color-border-strong: #68665f;
+    --color-accent: #1b4338;
+    --color-accent-subtle: #e7eeeb;
+    --color-focus: #1b4338;
+
+    /* Typography */
+    --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+    --font-sans: "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    /* Fluid Type Scale (max <= 2.5x min across all clamp declarations) */
+    --text-hero: clamp(3rem, 1.35rem + 5.2vw, 6.5rem);
+    --text-case-h1: clamp(2.25rem, 1.4rem + 3vw, 4rem);
+    --text-h2: clamp(1.85rem, 1.35rem + 1.8vw, 3.125rem);
+    --text-h3: clamp(1.25rem, 1.1rem + 0.55vw, 1.65rem);
+    --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+    --text-body: 1rem;
+    --text-sm: 0.875rem;
+    --text-xs: 0.75rem;
+
+    /* Layout & Spacing */
+    --measure: 60ch;
+    --container-max: 74rem;
+    --space-section: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+    --space-gutter: clamp(1.25rem, 4vw, 3.5rem);
+    --radius-sm: 2px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: #121311;
+      --color-surface: #1b1d19;
+      --color-surface-elevated: #222520;
+      --color-ink: #f3f1eb;
+      --color-muted: #b8b5ab;
+      --color-border: #32342e;
+      --color-border-strong: #8e8b82;
+      --color-accent: #8cc5b0;
+      --color-accent-subtle: #1e2d27;
+      --color-focus: #a6dac6;
+    }
+  }
+}

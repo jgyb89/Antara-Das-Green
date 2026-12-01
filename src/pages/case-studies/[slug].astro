@@ -1,0 +1,83 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { caseStudies, type CaseStudy } from '../../data/portfolio';
+
+export function getStaticPaths() {
+  return caseStudies.map((study) => ({
+    params: { slug: study.slug },
+    props: { study },
+  }));
+}
+
+interface Props {
+  study: CaseStudy;
+}
+
+const { study } = Astro.props;
+---
+
+<Layout
+  title={`${study.title} — Case Study [TBD] | Antara Das Green`}
+  description={study.summary}
+  isHome={false}
+>
+  <article class="case-page">
+    <div class="container case-page-inner">
+      <a class="back-link" href="/#case-studies">
+        <span aria-hidden="true">←</span> All case studies
+      </a>
+
+      <header class="case-page-header">
+        <p class="eyebrow tabular-nums">Case Study {study.index} · [{study.status}]</p>
+        <h1 id="main-heading" class="case-page-title" tabindex="-1">
+          {study.title}
+        </h1>
+        <p class="lead-prose">{study.summary}</p>
+      </header>
+
+      <dl class="meta-dl">
+        <div>
+          <dt>Affiliation</dt>
+          <dd>{study.context}</dd>
+        </div>
+        <div>
+          <dt>Timeline</dt>
+          <dd class="tabular-nums">{study.period}</dd>
+        </div>
+        <div>
+          <dt>Template Status</dt>
+          <dd>Outline / [{study.status}]</dd>
+        </div>
+      </dl>
+
+      <section class="subsection">
+        <h2>Verified Scope</h2>
+        <ul class="bullet-list">
+          {study.verifiedPoints.map((point) => (
+            <li>{point}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="tbd-panel">
+        <div class="tbd-panel-header">
+          <h2>Planned Case Study Outline</h2>
+          <span class="status-pill">{study.status}</span>
+        </div>
+
+        {study.tbdSections.map((slot) => (
+          <div class="tbd-slot">
+            <h3>{slot.heading}</h3>
+            <p>{slot.prompt}</p>
+          </div>
+        ))}
+      </section>
+
+      <p>
+        <a class="back-link" href="/#case-studies">
+          <span aria-hidden="true">←</span> Return to Antara Das Green landing page
+        </a>
+      </p>
+    </div>
+  </article>
+</Layout>

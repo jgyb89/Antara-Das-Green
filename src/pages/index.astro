@@ -1,11 +1,306 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import {
+  caseStudies,
+  education,
+  experience,
+  leadership,
+  methodsAndCertifications,
+  pendingProfiles,
+  profile,
+  publications,
+  researchIntro,
+  researchThreads,
+  teaching,
+} from '../data/portfolio';
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+  title={`${profile.name} — ${profile.roleLabel}`}
+  description={profile.tagline}
+  isHome={true}
+>
+  <!-- Hero: Name on left, placeholder profile image on right -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">{profile.roleLabel}</p>
+        <h1 id="main-heading" class="hero-name" tabindex="-1">
+          {profile.firstName}
+          <br />
+          {profile.lastName}
+        </h1>
+        <p class="hero-lead">{profile.tagline}</p>
+
+        <ul class="hero-credentials" role="list">
+          {profile.credentialsSummary.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+
+        <div class="hero-actions">
+          <a class="hero-action-link" href="#research">
+            Research Interests <span aria-hidden="true">↓</span>
+          </a>
+          <a class="hero-action-link" href="#case-studies">
+            Case Studies <span aria-hidden="true">↓</span>
+          </a>
+          <a class="hero-action-link" href="#contact">
+            Contact &amp; CV <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+
+      <figure class="hero-portrait">
+        <img
+          src="/images/portrait-placeholder.svg"
+          alt="Placeholder frame for portrait of Antara Das Green"
+          width="800"
+          height="1000"
+          fetchpriority="high"
+        />
+        <figcaption>
+          <span>{profile.location}</span>
+          <span>Portrait placeholder</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 01 / Research Interests -->
+  <section id="research" class="section">
+    <div class="container section-grid">
+      <div class="section-heading-col">
+        <span class="eyebrow tabular-nums">01</span>
+        <h2>Research Interests</h2>
+        <p class="note-text">{profile.positioningNote}</p>
+      </div>
+
+      <div class="section-body-col">
+        <p class="lead-prose">{researchIntro}</p>
+
+        <ol class="research-grid" role="list">
+          {researchThreads.map((thread) => (
+            <li class="research-item">
+              <span class="research-item-index tabular-nums">{thread.index}</span>
+              <h3>{thread.title}</h3>
+              <p>{thread.description}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / Selected Case Studies (Individual [TBD] links) -->
+  <section id="case-studies" class="section">
+    <div class="container section-grid">
+      <div class="section-heading-col">
+        <span class="eyebrow tabular-nums">02</span>
+        <h2>Selected Case Studies</h2>
+        <p class="note-text">
+          Each entry links to an individual case-study template page marked <strong>[TBD]</strong> pending NDA clearance and technical figures.
+        </p>
+      </div>
+
+      <div class="section-body-col">
+        <ol class="case-list" role="list">
+          {caseStudies.map((study) => (
+            <li class="case-item">
+              <article class="case-card">
+                <span class="case-index tabular-nums">{study.index}</span>
+
+                <div class="case-main">
+                  <h3>
+                    <a class="card-link" href={`/case-studies/${study.slug}`}>
+                      <span class="case-title-text">{study.title}</span>
+                    </a>
+                  </h3>
+                  <p class="case-meta tabular-nums">
+                    {study.period} · {study.context}
+                  </p>
+                  <p class="case-summary">{study.summary}</p>
+                  <ul class="tag-list" role="list">
+                    {study.tags.map((tag) => (
+                      <li class="tag">{tag}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="case-aside">
+                  <span class="status-pill">{study.status}</span>
+                  <span class="case-arrow" aria-hidden="true">→</span>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / Peer-Reviewed Publication -->
+  <section id="publications" class="section">
+    <div class="container section-grid">
+      <div class="section-heading-col">
+        <span class="eyebrow tabular-nums">03</span>
+        <h2>Publication</h2>
+      </div>
+
+      <div class="section-body-col">
+        {publications.map((pub) => (
+          <article class="publication-entry">
+            <p class="publication-citation">
+              {pub.citationPrefix}
+              <strong>{pub.authorHighlight}</strong>
+              {pub.citationSuffix}
+              <cite>{pub.journal}</cite>, <span class="tabular-nums">{pub.volumeIssuePage}</span>
+            </p>
+            <p class="publication-doi tabular-nums">
+              DOI:{' '}
+              <a href={pub.doiUrl} target="_blank" rel="noopener noreferrer">
+                {pub.doiLabel}
+              </a>
+            </p>
+          </article>
+        ))}
+        <p class="note-text">
+          Additional manuscripts in preparation, technical reports, or conference posters [TO CONFIRM].
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / Education, Experience, Teaching & Methods -->
+  <section id="experience" class="section">
+    <div class="container section-grid">
+      <div class="section-heading-col">
+        <span class="eyebrow tabular-nums">04</span>
+        <h2>Background</h2>
+      </div>
+
+      <div class="section-body-col">
+        <div class="subsection">
+          <h3>Education</h3>
+          <ul class="timeline-list" role="list">
+            {education.map((item) => (
+              <li class="timeline-row">
+                <span class="timeline-period tabular-nums">{item.period}</span>
+                <div class="timeline-detail">
+                  <p class="timeline-title">{item.institution}</p>
+                  {item.degrees.map((degree) => (
+                    <p class="timeline-org">{degree}</p>
+                  ))}
+                  <p class="timeline-summary">{item.notes}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="subsection">
+          <h3>Research &amp; Engineering Experience</h3>
+          <ul class="timeline-list" role="list">
+            {experience.map((item) => (
+              <li class="timeline-row">
+                <span class="timeline-period tabular-nums">{item.period}</span>
+                <div class="timeline-detail">
+                  <p class="timeline-title">{item.role}</p>
+                  <p class="timeline-org">
+                    {item.organization} · {item.location}
+                  </p>
+                  <p class="timeline-summary">{item.summary}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="subsection">
+          <div class="three-col-grid">
+            <div>
+              <h3>Teaching</h3>
+              <ul class="compact-list" role="list">
+                {teaching.map((item) => (
+                  <li>
+                    <p class="compact-item-title">{item.role}</p>
+                    <p class="compact-item-meta tabular-nums">
+                      {item.period} · {item.unit}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3>Leadership</h3>
+              <ul class="compact-list" role="list">
+                {leadership.map((item) => (
+                  <li>
+                    <p class="compact-item-title">
+                      {item.role} — {item.organization}
+                    </p>
+                    <p class="compact-item-meta tabular-nums">{item.period}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3>Methods &amp; Certifications</h3>
+              <ul class="bullet-list bullet-list--spaced">
+                {methodsAndCertifications.inferredTools.map((tool) => (
+                  <li>{tool}</li>
+                ))}
+              </ul>
+              <p class="note-text subsection-note">
+                {methodsAndCertifications.skillsNote}
+              </p>
+              <ul class="bullet-list cert-list">
+                {methodsAndCertifications.certifications.map((cert) => (
+                  <li>{cert}</li>
+                ))}
+              </ul>
+              <p class="note-text subsection-note">
+                {methodsAndCertifications.awardsNote}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 / Contact & CV -->
+  <section id="contact" class="section">
+    <div class="container section-grid">
+      <div class="section-heading-col">
+        <span class="eyebrow tabular-nums">05</span>
+        <h2>Contact &amp; CV</h2>
+      </div>
+
+      <div class="section-body-col">
+        <div class="contact-grid">
+          <div class="contact-primary">
+            <p class="eyebrow">Direct Email</p>
+            <p class="contact-email">
+              <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            </p>
+            <p class="note-text">
+              {profile.location} · Personal phone number omitted from public template per privacy policy.
+            </p>
+          </div>
+
+          <ul class="pending-list" role="list">
+            {pendingProfiles.map((item) => (
+              <li class="pending-row">
+                <span>{item.label}</span>
+                <span class="pending-status">{item.status}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 </Layout>
