@@ -120,7 +120,7 @@
   }
 
   a:any-link:hover {
-    color: var(--color-accent);
+    color: var(--color-lavender);
     text-decoration-color: currentColor;
   }
 
@@ -254,7 +254,8 @@
   }
 
   .menu-button:hover {
-    border-color: var(--color-ink);
+    border-color: var(--color-lavender);
+    color: var(--color-lavender);
     background-color: var(--color-surface);
   }
 
@@ -294,6 +295,7 @@
   }
 
   .site-menu a:hover {
+    color: var(--color-lavender);
     text-decoration: underline;
     text-underline-offset: 0.24em;
   }
@@ -380,7 +382,7 @@
     gap: 0.35rem 1.5rem;
     padding-block-start: 0.25rem;
     font-size: var(--text-sm);
-    color: var(--color-muted);
+    color: var(--color-lavender);
   }
 
   .hero-actions {
@@ -537,15 +539,19 @@
   }
 
   .case-card:has(a.card-link:hover) .case-title-text {
-    color: var(--color-accent);
+    color: var(--color-lavender);
     text-decoration: underline;
     text-decoration-thickness: 1.5px;
     text-underline-offset: 0.2em;
   }
 
+  .case-card:has(a.card-link:hover) .case-arrow {
+    color: var(--color-lavender);
+  }
+
   .case-meta {
     font-size: var(--text-sm);
-    color: var(--color-muted);
+    color: var(--color-lavender);
   }
 
   .case-summary {
@@ -633,6 +639,11 @@
     padding-block: 0.5rem;
   }
 
+  .publication-entry + .publication-entry {
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid var(--color-border);
+  }
+
   .publication-citation {
     font-size: var(--text-lead);
     line-height: 1.55;
@@ -641,6 +652,20 @@
   .publication-doi {
     font-size: var(--text-sm);
     overflow-wrap: anywhere;
+  }
+
+  .publication-doi.tabular-nums {
+    color: var(--color-lavender);
+  }
+
+  .publication-doi.tabular-nums a:any-link {
+    color: inherit;
+    text-decoration-color: currentColor;
+  }
+
+  .publication-doi.tabular-nums a:any-link:hover {
+    color: var(--color-lavender);
+    text-decoration-thickness: 2px;
   }
 
   /* Experience & Background */
@@ -673,7 +698,7 @@
 
   .timeline-period {
     font-size: var(--text-sm);
-    color: var(--color-muted);
+    color: var(--color-lavender);
   }
 
   .timeline-detail {
@@ -705,21 +730,25 @@
     }
   }
 
-  .three-col-grid {
+  .two-col-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
   }
 
-  .three-col-grid > * {
+  .two-col-grid > * {
     min-inline-size: 0;
   }
 
-  @media (min-width: 54rem) {
-    .three-col-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 2rem 2.25rem;
+  @media (min-width: 44rem) {
+    .two-col-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem 2.5rem;
     }
+  }
+
+  .methods-grid {
+    margin-block-start: 0.25rem;
   }
 
   .compact-list {
@@ -748,16 +777,12 @@
     color: var(--color-muted);
   }
 
+  .bullet-list li::marker {
+    color: var(--color-lavender);
+  }
+
   .bullet-list--spaced {
     margin-block-start: 1rem;
-  }
-
-  .subsection-note {
-    margin-block-start: 0.75rem;
-  }
-
-  .cert-list {
-    margin-block-start: 0.75rem;
   }
 
   /* Contact */
@@ -794,6 +819,12 @@
     padding-block: 0.75rem;
     border-block-end: 1px solid var(--color-border);
     font-size: var(--text-sm);
+  }
+
+  .pending-row a {
+    font-size: var(--text-xs);
+    letter-spacing: 0.02em;
+    overflow-wrap: anywhere;
   }
 
   .pending-status {
@@ -857,36 +888,6 @@
     }
   }
 
-  .tbd-panel {
-    padding: 1.5rem;
-    border: 1px solid var(--color-border-strong);
-    background-color: var(--color-surface);
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-
-  .tbd-panel-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .tbd-slot {
-    padding-block-start: 1rem;
-    border-block-start: 1px solid var(--color-border);
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-
-  .tbd-slot p {
-    font-size: var(--text-sm);
-    color: var(--color-muted);
-  }
-
   /* Footer */
   .site-footer {
     border-block-start: 1px solid var(--color-border);
@@ -926,7 +927,6 @@
     .timeline-row,
     .status-pill,
     .tag,
-    .tbd-panel,
     .hero-portrait img,
     .site-menu,
     .menu-button {
@@ -991,6 +991,10 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-muted);
+  }
+
+  .eyebrow.tabular-nums {
+    color: var(--color-lavender);
   }
 
   .note-text {

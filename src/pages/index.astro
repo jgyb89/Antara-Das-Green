@@ -6,8 +6,8 @@ import {
   experience,
   leadership,
   methodsAndCertifications,
-  pendingProfiles,
   profile,
+  profileLinks,
   publications,
   researchIntro,
   researchThreads,
@@ -92,14 +92,14 @@ import {
     </div>
   </section>
 
-  <!-- 02 / Selected Case Studies (Individual [TBD] links) -->
+  <!-- 02 / Selected Case Studies -->
   <section id="case-studies" class="section">
     <div class="container section-grid">
       <div class="section-heading-col">
         <span class="eyebrow tabular-nums">02</span>
         <h2>Selected Case Studies</h2>
         <p class="note-text">
-          Each entry links to an individual case-study template page marked <strong>[TBD]</strong> pending NDA clearance and technical figures.
+          Selected research, instrumentation, facility controls, and embedded hardware projects.
         </p>
       </div>
 
@@ -128,7 +128,7 @@ import {
                 </div>
 
                 <div class="case-aside">
-                  <span class="status-pill">{study.status}</span>
+                  <span class="status-pill">{study.badge}</span>
                   <span class="case-arrow" aria-hidden="true">→</span>
                 </div>
               </article>
@@ -139,34 +139,35 @@ import {
     </div>
   </section>
 
-  <!-- 03 / Peer-Reviewed Publication -->
+  <!-- 03 / Publications & Presentations -->
   <section id="publications" class="section">
     <div class="container section-grid">
       <div class="section-heading-col">
         <span class="eyebrow tabular-nums">03</span>
-        <h2>Publication</h2>
+        <h2>Publications</h2>
       </div>
 
       <div class="section-body-col">
         {publications.map((pub) => (
           <article class="publication-entry">
+            <p class="eyebrow">{pub.kind}</p>
             <p class="publication-citation">
               {pub.citationPrefix}
               <strong>{pub.authorHighlight}</strong>
               {pub.citationSuffix}
               <cite>{pub.journal}</cite>, <span class="tabular-nums">{pub.volumeIssuePage}</span>
             </p>
-            <p class="publication-doi tabular-nums">
-              DOI:{' '}
-              <a href={pub.doiUrl} target="_blank" rel="noopener noreferrer">
-                {pub.doiLabel}
-              </a>
-            </p>
+            {pub.doiUrl && (
+              <p class="publication-doi tabular-nums">
+                DOI:{' '}
+                <a href={pub.doiUrl} target="_blank" rel="noopener noreferrer">
+                  {pub.doiLabel}
+                </a>
+              </p>
+            )}
+            {pub.venueDetail && <p class="note-text">{pub.venueDetail}</p>}
           </article>
         ))}
-        <p class="note-text">
-          Additional manuscripts in preparation, technical reports, or conference posters [TO CONFIRM].
-        </p>
       </div>
     </div>
   </section>
@@ -191,7 +192,7 @@ import {
                   {item.degrees.map((degree) => (
                     <p class="timeline-org">{degree}</p>
                   ))}
-                  <p class="timeline-summary">{item.notes}</p>
+                  {item.notes && <p class="timeline-summary">{item.notes}</p>}
                 </div>
               </li>
             ))}
@@ -217,7 +218,7 @@ import {
         </div>
 
         <div class="subsection">
-          <div class="three-col-grid">
+          <div class="two-col-grid">
             <div>
               <h3>Teaching</h3>
               <ul class="compact-list" role="list">
@@ -245,25 +246,28 @@ import {
                 ))}
               </ul>
             </div>
+          </div>
+        </div>
 
+        <div class="subsection">
+          <h3>Methods &amp; Certifications</h3>
+          <div class="two-col-grid methods-grid">
             <div>
-              <h3>Methods &amp; Certifications</h3>
+              <p class="eyebrow">Methods &amp; Tools</p>
               <ul class="bullet-list bullet-list--spaced">
-                {methodsAndCertifications.inferredTools.map((tool) => (
+                {methodsAndCertifications.methods.map((tool) => (
                   <li>{tool}</li>
                 ))}
               </ul>
-              <p class="note-text subsection-note">
-                {methodsAndCertifications.skillsNote}
-              </p>
-              <ul class="bullet-list cert-list">
-                {methodsAndCertifications.certifications.map((cert) => (
-                  <li>{cert}</li>
+            </div>
+
+            <div>
+              <p class="eyebrow">Certifications &amp; Honors</p>
+              <ul class="bullet-list bullet-list--spaced">
+                {methodsAndCertifications.certificationsAndHonors.map((item) => (
+                  <li>{item}</li>
                 ))}
               </ul>
-              <p class="note-text subsection-note">
-                {methodsAndCertifications.awardsNote}
-              </p>
             </div>
           </div>
         </div>
@@ -286,16 +290,20 @@ import {
             <p class="contact-email">
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
             </p>
-            <p class="note-text">
-              {profile.location} · Personal phone number omitted from public template per privacy policy.
-            </p>
+            <p class="note-text">{profile.location}</p>
           </div>
 
           <ul class="pending-list" role="list">
-            {pendingProfiles.map((item) => (
+            {profileLinks.map((item) => (
               <li class="pending-row">
                 <span>{item.label}</span>
-                <span class="pending-status">{item.status}</span>
+                {item.href ? (
+                  <a href={item.href} target="_blank" rel="noopener noreferrer">
+                    {item.displayText} <span aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  <span class="pending-status">{item.status}</span>
+                )}
               </li>
             ))}
           </ul>

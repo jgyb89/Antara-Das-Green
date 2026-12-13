@@ -4,30 +4,37 @@ export interface ResearchThread {
   description: string;
 }
 
+export interface CaseStudySection {
+  heading: string;
+  bullets: string[];
+}
+
 export interface CaseStudy {
   slug: string;
   index: string;
   title: string;
   period: string;
   context: string;
+  badge: string;
   summary: string;
   tags: string[];
-  status: 'TBD';
-  verifiedPoints: string[];
-  tbdSections: {
-    heading: string;
-    prompt: string;
-  }[];
+  sections: CaseStudySection[];
+  artifactLink?: {
+    label: string;
+    href: string;
+  };
 }
 
 export interface Publication {
+  kind: string;
   citationPrefix: string;
   authorHighlight: string;
   citationSuffix: string;
   journal: string;
   volumeIssuePage: string;
-  doiUrl: string;
-  doiLabel: string;
+  doiUrl?: string;
+  doiLabel?: string;
+  venueDetail?: string;
 }
 
 export interface EducationItem {
@@ -59,9 +66,11 @@ export interface LeadershipItem {
   detail: string;
 }
 
-export interface PendingProfile {
+export interface ProfileLink {
   label: string;
-  status: string;
+  href?: string;
+  displayText?: string;
+  status?: string;
 }
 
 export const profile = {
@@ -70,44 +79,44 @@ export const profile = {
   lastName: 'Das Green',
   roleLabel: 'Interdisciplinary Engineer & Sustainability Researcher',
   tagline:
-    'Investigating sustainable computing infrastructure, thermal and controls systems, and quantitative life-cycle analysis across electronics, mechanical engineering, and environmental science.',
+    'Linking upstream semiconductor fabrication, facility thermal controls, and regional power-grid dynamics to quantify and reduce the life-cycle environmental footprint of AI computing infrastructure.',
   location: 'Pleasanton, California',
   email: 'dasgreen@umich.edu',
   credentialsSummary: [
-    'M.S. & M.S.E., University of Michigan',
-    'B.S. Electronics Engineering Technology',
+    'M.S. & M.S.E. (Manufacturing), University of Michigan',
+    'B.S. Electronics Engineering Technology, Pittsburg State University',
   ],
   positioningNote:
-    'Doctoral research alignment with sustainable computing infrastructure and electrical & computer engineering [TO CONFIRM].',
+    'Prospective doctoral research in Electrical & Computer Engineering — coupling device-level manufacturing sustainability with grid-interactive facility controls.',
 } as const;
 
 export const researchIntro =
-  'Rapidly expanding compute and AI infrastructure places persistent chemical, thermal, and end-of-life demands on physical systems. My research focus examines perfluoroalkyl and polyfluoroalkyl substances (PFAS) across data center infrastructure—bridging electronics, thermal systems, and environmental assessment.';
+  'Most sustainability analyses of computing evaluate upstream hardware manufacturing or downstream electricity consumption in isolation. My work links both domains—weighing semiconductor fabrication, persistent fluorinated chemistries (PFAS), facility cooling dynamics, and power-grid interactions within unified life-cycle models.';
 
 export const researchThreads: ResearchThread[] = [
   {
     index: '01',
-    title: 'Semiconductor Materials & Process Engineering',
+    title: 'Semiconductor Fabrication & PFAS Lifecycle',
     description:
-      'Evaluating fluorinated chemistries used in chip fabrication, substitution feasibility, and engineering trade-offs across process reliability, environmental persistence, and system efficiency.',
+      'Quantifying embodied carbon, material choices, and persistent per- and polyfluoroalkyl substances (PFAS) in chip manufacturing so environmental trade-offs inform early architecture and process decisions rather than post-deployment audits.',
   },
   {
     index: '02',
-    title: 'Data-Center Thermal & Cooling Systems',
+    title: 'Data-Center Thermal Controls & Cooling Systems',
     description:
-      'Assessing fluorinated fluids deployed in two-phase cooling, immersion cooling, and thermal management architectures as AI-driven compute capacity accelerates.',
+      'Evaluating fluorinated working fluids in two-phase and immersion cooling alongside real-world thermal plant inertia, control logic, and operational constraints in energy-intensive facilities.',
   },
   {
     index: '03',
-    title: 'Emission Control & End-of-Life Hardware',
+    title: 'Grid-Interactive AI Compute & Load Shifting',
     description:
-      'Examining capture, destruction, reduction, and substitution pathways—including activated carbon adsorption, ion exchange, high-temperature incineration, and thermal/catalytic oxidation—alongside hardware lifetime extension.',
+      'Modeling how facility-level curtailment, spatial or temporal load shifting, and market incentives interact with regional grid stress—testing net life-cycle emissions reductions against hardware wear.',
   },
   {
     index: '04',
-    title: 'Supply-Chain Transparency & Systems Optimization',
+    title: 'Emission Mitigation & Hardware Longevity',
     description:
-      'Advancing material flow-data transparency, life-cycle analysis (LCA), multi-objective optimization for energy-efficient computing, and power-grid electrification resilience.',
+      'Assessing capture, destruction, and substitution pathways (activated carbon, ion exchange, thermal/catalytic oxidation, incineration), hardware lifetime extension, and supply-chain flow transparency under accounting uncertainty.',
   },
 ];
 
@@ -115,168 +124,172 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'pfas-data-center-infrastructure',
     index: '01',
-    title: 'PFAS Across Data Center Infrastructure',
-    period: 'Research Focus · Ongoing',
-    context: 'Sustainable Computing Infrastructure',
+    title: 'Life-Cycle & PFAS Footprint of AI Computing Infrastructure',
+    period: 'Doctoral Research Direction',
+    context: 'Sustainable Computing & Power Systems',
+    badge: 'Research Focus',
     summary:
-      'Lifecycle engineering examination of fluorinated substances across semiconductor fabrication, two-phase and immersion cooling systems, end-of-life hardware fate, and emission mitigation pathways.',
+      'Unified life-cycle framework coupling semiconductor PFAS and embodied-carbon accounting with facility cooling controls and grid-interactive data-center operations.',
     tags: [
-      'Semiconductor Processes',
-      'Two-Phase & Immersion Cooling',
-      'Emission Control',
-      'Supply-Chain Flow Data',
+      'Semiconductor PFAS',
+      'Two-Phase Cooling',
+      'Grid-Interactive Compute',
+      'LCA Optimization',
     ],
-    status: 'TBD',
-    verifiedPoints: [
-      'Maps PFAS presence across three primary data-center lifecycle stages: semiconductor manufacturing, thermal/cooling architectures, and end-of-life hardware management.',
-      'Investigates technical capture, destruction, reduction, and substitution options including activated carbon, ion exchange, high-temperature incineration, and thermal/catalytic oxidation.',
-      'Frames mitigation around substitution trade-offs (dielectric/thermal performance vs. persistence), AI-driven infrastructure growth, hardware lifetime extension, and supply-chain flow-data transparency.',
-    ],
-    tbdSections: [
+    sections: [
       {
-        heading: 'Engineering Problem & System Boundary [TBD]',
-        prompt:
-          'Define the public-safe scope, functional units, and lifecycle system boundaries across fabrication, cooling loops, and retired hardware [TO CONFIRM disclosure level].',
+        heading: 'Problem & Coupled System Boundary',
+        bullets: [
+          'Evaluates upstream hardware fabrication, facility cooling loops, end-of-life hardware management, and regional power-grid operation as a single coupled system rather than isolated stages.',
+          'Addresses persistent fluorinated chemistries (PFAS) across chip manufacturing and immersion/two-phase cooling alongside embodied carbon and water/energy intensity.',
+        ],
       },
       {
-        heading: 'Analytical Methods & Treatment Trade-Offs [TBD]',
-        prompt:
-          'Detail material-flow modeling framework and comparative performance metrics across capture, destruction, and PFAS-free fluid alternatives.',
+        heading: 'Analytical Framework & Mitigation Pathways',
+        bullets: [
+          'Weighs material choices, PFAS capture and destruction technologies (activated carbon, ion exchange, high-temperature incineration, thermal/catalytic oxidation), and substitution trade-offs under supply-chain accounting uncertainty.',
+          'Models how physical thermal inertia and facility control constraints govern whether temporal or spatial compute load-shifting lowers net life-cycle impacts without accelerating hardware wear.',
+        ],
       },
       {
-        heading: 'Key Findings, Figures & Artifacts [TO CONFIRM]',
-        prompt:
-          'Add approved schematic diagrams, flow visualizations, or manuscript citations once cleared for public release.',
+        heading: 'Design-Stage Decision Support',
+        bullets: [
+          'Targets pre-deployment visibility so device architects, facility engineers, and grid planners can evaluate hardware longevity and environmental trade-offs early in system design.',
+        ],
       },
     ],
   },
   {
     slug: 'used-ev-tco-modeling',
     index: '02',
-    title: 'U.S. Used Electric Vehicle Depreciation & TCO Modeling',
+    title: 'Used Electric Vehicle Depreciation & 17-City TCO Modeling',
     period: 'Dec 2022 – Apr 2025',
     context: 'Center for Sustainable Systems, University of Michigan',
+    badge: 'ERL 2026',
     summary:
-      'Multivariate statistical modeling in R of used-vehicle price depreciation and affordability, contributing to a peer-reviewed total cost of ownership analysis across 17 U.S. cities.',
-    tags: ['Multivariate Modeling (R)', 'TCO Analysis', 'Sustainable Mobility'],
-    status: 'TBD',
-    verifiedPoints: [
-      'Developed a multivariate model in R examining used-vehicle price depreciation with emphasis on pre-owned electric vehicle affordability in the U.S. market.',
-      'Co-authored peer-reviewed journal article in Environmental Research Letters (2026) comparing used-vehicle total cost of ownership across powertrains, vehicle classes, and 17 U.S. cities.',
-    ],
-    tbdSections: [
+      'Multivariate regression modeling in R across 260,000 U.S. vehicle listings quantifying powertrain, regional, and usage-driven depreciation and total cost of ownership across 17 cities.',
+    tags: ['R Regression', '260k Market Listings', 'Uncertainty & TCO'],
+    artifactLink: {
+      label: 'Read article in Environmental Research Letters (DOI: 10.1088/1748-9326/ae38f8)',
+      href: 'https://doi.org/10.1088/1748-9326/ae38f8',
+    },
+    sections: [
       {
-        heading: 'Engineering Problem & Context [TBD]',
-        prompt:
-          'Summarize depreciation dynamics, regional electricity/fuel price sensitivity, and affordability barriers in secondary EV adoption.',
+        heading: 'Empirical Question & Dataset',
+        bullets: [
+          'Investigated secondary-market affordability and depreciation dynamics of pre-owned electric versus gasoline vehicles using 260,000 publicly available U.S. vehicle listings.',
+          'Spanned multiple vehicle classes, powertrains, and 17 U.S. metropolitan regions to capture climate, electricity/fuel tariff, and market variation.',
+        ],
       },
       {
-        heading: 'Analytical Methods & System Architecture [TBD]',
-        prompt:
-          'Outline R modeling pipeline, cost components, powertrain segmentation, and sensitivity checks [confirm PI and shareable repository/plots].',
+        heading: 'Quantitative Modeling in R',
+        bullets: [
+          'Structured empirical multivariate regression pipelines in R from raw market data to isolate how powertrain type, vehicle attributes, and regional factors drive price depreciation.',
+          'Integrated depreciation estimates into a life-cycle total cost of ownership (TCO) framework accounting for parameter uncertainty and real-world usage patterns.',
+        ],
       },
       {
-        heading: 'Key Findings, Figures & Artifacts [TO CONFIRM]',
-        prompt:
-          'Embed approved figures from Environmental Research Letters (DOI: 10.1088/1748-9326/ae38f8) and link open code/data if available.',
+        heading: 'Outcome',
+        bullets: [
+          'Co-authored peer-reviewed study published in Environmental Research Letters (2026), informing equitable electrification and secondary EV market analysis.',
+        ],
       },
     ],
   },
   {
     slug: 'low-cost-wind-sensor',
     index: '03',
-    title: 'Low-Cost Environmental Wind Sensor Prototype',
+    title: 'Low-Cost Drag Anemometer for Remote Air-Quality Networks',
     period: 'Aug 2021 – May 2022',
     context: 'UC Davis Air Quality Research Center',
+    badge: 'A&WMA 2022',
     summary:
-      'Hardware-software sensor prototyping combining Arduino acquisition firmware, analog band-pass filter circuit design and review, and R/Windrose environmental data analysis.',
-    tags: ['Analog Filtering', 'Arduino', 'R & Windrose', 'Environmental Sensing'],
-    status: 'TBD',
-    verifiedPoints: [
-      'Developed Arduino code to support acquisition on a low-cost, robust wind sensor prototype.',
-      'Designed and reviewed an analog band-pass filter circuit to condition sensor signals.',
-      'Analyzed collected environmental measurement data using R and Windrose.',
-    ],
-    tbdSections: [
+      'Zero-moving-parts strain-gauge drag anemometer (~$75 BOM) with analog band-pass filtering, Arduino/Zigbee telemetry, and R/MATLAB field validation (Adj. R² = 0.946).',
+    tags: ['Analog Filter Design', 'Arduino & Zigbee', 'R & MATLAB', 'Field Instrumentation'],
+    sections: [
       {
-        heading: 'Engineering Problem & Context [TBD]',
-        prompt:
-          'Describe sensing requirements, environmental noise constraints, and cost/robustness targets [confirm UC Davis affiliation context].',
+        heading: 'Monitoring Motivation (U.S. EPA IMPROVE Network)',
+        bullets: [
+          'Designed for the ~160-site IMPROVE Class 1 air-quality network, where off-site wind data limits HYSPLIT pollutant source apportionment and harsh remote climates require low-cost, biannual-maintenance hardware.',
+        ],
       },
       {
-        heading: 'Analytical Methods & System Architecture [TBD]',
-        prompt:
-          'Document filter topology, cut-off design criteria, microcontroller sampling logic, and R/Windrose validation pipeline.',
+        heading: 'Hardware, Signal Conditioning & Field Setup',
+        bullets: [
+          'Measured orthogonal wind drag forces via strain-gauge load cells (~$75 parts cost, zero moving parts), pairing an analog band-pass filter circuit with Arduino acquisition and Zigbee wireless serial logging.',
+          'Benchmarked orthogonal-panel and cylindrical drag-body prototypes outdoors at UC Davis against a reference Young 81000 3-axis ultrasonic anemometer.',
+        ],
       },
       {
-        heading: 'Key Findings, Figures & Artifacts [TO CONFIRM]',
-        prompt:
-          'Include shareable circuit schematics, frequency response plots, or Windrose visualizations once cleared.',
+        heading: 'Validation Results & Sensor Diagnostics',
+        bullets: [
+          'Analyzed field time series in RStudio, MATLAB, and Windrose, achieving Adj. R² = 0.946 on 10-minute wind-speed averages (up from 0.806 at 6-second intervals).',
+          'Diagnosed sharp-edge asymmetrical pressure-drag direction errors above 2 m/s and solar-induced load-cell zero-drift under uneven heating, establishing radiation-shading criteria; presented at A&WMA 2022.',
+        ],
       },
     ],
   },
   {
-    slug: 'campus-energy-audits',
+    slug: 'facility-controls-and-energy-systems',
     index: '04',
-    title: 'Campus Building Energy Audits & $10M LED Upgrade Support',
-    period: 'Mar 2023 – May 2023',
-    context: 'Office of Campus Sustainability, University of Michigan',
+    title: 'All-Electric Central Utility Plant Controls & Campus Energy Audits',
+    period: '2023 – Present',
+    context: 'Sunbelt Controls & University of Michigan',
+    badge: 'Facility Controls',
     summary:
-      'Building-level energy efficiency and expenditure audits across eight residence and academic facilities supporting technical proposals for $10 million in LED lighting upgrades.',
-    tags: ['Energy Audits', 'AutoCAD & Visio', 'Energy Star Portfolio Manager'],
-    status: 'TBD',
-    verifiedPoints: [
-      'Conducted energy audits across eight campus buildings, spanning both residence facilities and academic buildings.',
-      'Used AutoCAD, Visio, and Energy Star Portfolio Manager to evaluate building energy efficiency and expenditure.',
-      'Provided technical support for energy-conservation proposals linked to $10 million in campus LED lighting upgrade initiatives.',
-    ],
-    tbdSections: [
+      'Commissioning and system monitoring for commercial and all-electric central utility plant infrastructure alongside eight-building campus energy audits supporting $10M in LED retrofits.',
+    tags: ['Central Utility Plant', 'Sequences of Operation', 'Energy Auditing', 'AutoCAD & Visio'],
+    sections: [
       {
-        heading: 'Engineering Problem & Context [TBD]',
-        prompt:
-          'Outline baseline metering, facility typologies, and building energy benchmarking approach across campus structures.',
+        heading: 'All-Electric Central Utility Plant & Critical Controls',
+        bullets: [
+          'Analyzes electrical and mechanical drawings, sequences of operation, and end-device specifications across healthcare facilities and Silicon Valley campuses at Sunbelt Controls.',
+          'Supported controls and live system monitoring at Microsoft’s Silicon Valley campus (Mountain View) for an all-electric central utility plant serving campus heating/cooling under low-energy and net-zero non-potable-water targets.',
+        ],
       },
       {
-        heading: 'Analytical Methods & System Architecture [TBD]',
-        prompt:
-          'Detail audit workflow combining AutoCAD/Visio floor-plan documentation and Energy Star Portfolio Manager tracking.',
+        heading: 'Campus-Scale Energy Auditing',
+        bullets: [
+          'Conducted energy efficiency and expenditure audits across eight University of Michigan residence and academic buildings using AutoCAD, Visio, and Energy Star Portfolio Manager, supporting $10 million in LED upgrade proposals.',
+        ],
       },
       {
-        heading: 'Key Findings, Figures & Artifacts [TO CONFIRM]',
-        prompt:
-          'Add non-sensitive building efficiency metrics or public sustainability report references [TO CONFIRM].',
+        heading: 'Research Bridge to Data-Center Infrastructure',
+        bullets: [
+          'Grounds theoretical energy-system models in physical thermal-plant inertia, control-loop response limits, and third-party commissioning constraints.',
+        ],
       },
     ],
   },
   {
-    slug: 'controls-and-ev-operations',
+    slug: 'autonomous-fire-safety-rover',
     index: '05',
-    title: 'Building Automation Controls & Electric-Truck Service Scaling',
-    period: '2024 – Present',
-    context: 'Sunbelt Controls & Tesla (NDA-Safe Scope [TO CONFIRM])',
+    title: 'Autonomous Fire-Safety Reconnaissance Rover (CAFS)',
+    period: '2018 – 2019',
+    context: 'Pittsburg State University · B.S. Senior Thesis',
+    badge: 'B.S. Thesis',
     summary:
-      'Translating complex technical requirements into field execution—spanning controls-system drawings, sequences of operation, commissioning, and pilot-to-production EV service programs.',
-    tags: ['Building Controls', 'Commissioning', 'Systems Scaling', 'NDA-Safe [TO CONFIRM]'],
-    status: 'TBD',
-    verifiedPoints: [
-      'At Sunbelt Controls (Jul 2026 – Present): develops and revises controls-system drawings, sequences of operation, submittals, and as-built documentation; coordinates peripherals research, scheduling, procurement, and third-party commissioning.',
-      'At Tesla (2024 – Mar 2026): supported transition of electric-truck service operations from pilot fleet toward mass-market production, launching three service programs within two quarters alongside service-performance KPIs and complex-repair SOPs.',
-    ],
-    tbdSections: [
+      'Multi-microcontroller embedded PCB and autonomous indoor rover integrating a 16-sensor ultrasonic obstacle array, dual-band RFID localization and occupant counting, and 2.4 GHz telemetry.',
+    tags: ['Custom PCB & PIC18', 'Embedded C', 'Ultrasonic & RFID', '2.4 GHz Telemetry'],
+    sections: [
       {
-        heading: 'Engineering Problem & Context [TBD]',
-        prompt:
-          'Frame systems integration challenges across HVAC/building controls and high-reliability electric fleet operations within strict NDA boundaries.',
+        heading: 'System Objective',
+        bullets: [
+          'Co-developed an autonomous firefighter-assistance rover (Civilian Acquirer for Fire Safety) triggered by building fire alarms to map accessible corridors and report room-level occupant counts to incoming responders.',
+        ],
       },
       {
-        heading: 'Analytical Methods & System Architecture [TBD]',
-        prompt:
-          'Summarize controls engineering documentation standards, commissioning verification loops, and KPI/uptime readiness methodology.',
+        heading: 'Multi-MCU PCB & Sensor Architecture',
+        bullets: [
+          'Co-designed a custom multi-rail (3.3 V / 5 V / 9 V) PCB integrating three Microchip PIC18 microcontrollers (PIC18F4515, PIC18F66J15, PIC18F2520) within a 3.13 Ah rechargeable battery budget.',
+          'Combined 16 ultrasonic transducers (40 kHz MA40S4S/R with LM324 op-amp and KA339 comparator conditioning), MFRC522 SPI floor-tag navigation, a ThingMagic M6E-Nano UHF occupant RFID reader (~10 ft range), A4988 stepper drives, and DNT24PA 2.4 GHz wireless telemetry.',
+        ],
       },
       {
-        heading: 'Key Findings, Figures & Artifacts [TO CONFIRM]',
-        prompt:
-          'Confirm NDA-safe scope and high-level engineering takeaways with zero proprietary schematics or internal metrics.',
+        heading: 'Embedded Navigation & Qualification',
+        bullets: [
+          'Implemented embedded C wall-following and obstacle-avoidance routines and executed structured qualification tests across RFID waypoint tracking, occupant tag counting, debris avoidance, and blocked-path reporting.',
+        ],
       },
     ],
   },
@@ -284,6 +297,7 @@ export const caseStudies: CaseStudy[] = [
 
 export const publications: Publication[] = [
   {
+    kind: 'Peer-Reviewed Journal Article · 2026',
     citationPrefix: 'Woody, M., Yin, S., ',
     authorHighlight: 'Green, A.',
     citationSuffix:
@@ -293,6 +307,16 @@ export const publications: Publication[] = [
     doiUrl: 'https://doi.org/10.1088/1748-9326/ae38f8',
     doiLabel: '10.1088/1748-9326/ae38f8',
   },
+  {
+    kind: 'Conference Presentation · 2022',
+    citationPrefix: 'Tsai, L., ',
+    authorHighlight: 'Das, A.',
+    citationSuffix:
+      ', Wallis, C. D., & Wexler, A. S. (2022). Robust and low cost drag anemometer. ',
+    journal: 'Air Quality Measurement Methods and Technology Conference',
+    volumeIssuePage: 'Air & Waste Management Association (A&WMA), San Diego, CA.',
+    venueDetail: 'March 8–9, 2022 · UC Davis Air Quality Research Center',
+  },
 ];
 
 export const education: EducationItem[] = [
@@ -301,15 +325,15 @@ export const education: EducationItem[] = [
     institution: 'University of Michigan',
     degrees: [
       'M.S. in Environment and Sustainability',
-      'M.S.E. in Mechanical Engineering',
+      'M.S.E. in Mechanical Engineering (Manufacturing)',
     ],
-    notes: 'Exact graduation months, advisors, and thesis/capstone titles [TO CONFIRM].',
+    notes: '',
   },
   {
     period: '2016 – 2019',
     institution: 'Pittsburg State University',
-    degrees: ['B.S. in Electronics Engineering Technology'],
-    notes: 'Exact graduation month and senior design project [TO CONFIRM].',
+    degrees: ['B.S. in Electronics Engineering Technology (Aerospace Engineering emphasis)'],
+    notes: 'Senior Thesis: Autonomous Firefighter-Assistance Rover (CAFS).',
   },
 ];
 
@@ -320,7 +344,7 @@ export const experience: ExperienceItem[] = [
     organization: 'Sunbelt Controls',
     location: 'Pleasanton, CA',
     summary:
-      'Executing building-automation and controls projects across drawings, sequences of operation, submittals, as-builts, peripherals research, procurement, and third-party commissioning.',
+      'Executes building-automation controls across healthcare and Silicon Valley campuses, including controls and live monitoring for Microsoft’s all-electric central utility plant in Mountain View.',
   },
   {
     period: 'May 2025 – Mar 2026',
@@ -328,7 +352,7 @@ export const experience: ExperienceItem[] = [
     organization: 'Tesla',
     location: 'Palo Alto, CA',
     summary:
-      'Led pilot-to-production readiness for electric-truck service operations, launching three service programs in two quarters and establishing uptime/downtime KPIs.',
+      'Managed cross-functional operational readiness, program timelines, and high-level performance reporting for service operations (details kept broad under NDA).',
   },
   {
     period: 'Dec 2022 – Apr 2025',
@@ -336,7 +360,7 @@ export const experience: ExperienceItem[] = [
     organization: 'Center for Sustainable Systems, University of Michigan',
     location: 'Ann Arbor, MI',
     summary:
-      'Built multivariate R depreciation models for U.S. used electric vehicles and co-authored an Environmental Research Letters total cost of ownership study across 17 U.S. cities.',
+      'Built multivariate regression models in R across 260,000 U.S. vehicle listings and co-authored an Environmental Research Letters total cost of ownership study across 17 U.S. cities.',
   },
   {
     period: 'Jan 2024 – Sep 2024',
@@ -344,7 +368,7 @@ export const experience: ExperienceItem[] = [
     organization: 'Tesla',
     location: 'Sparks, NV',
     summary:
-      'Developed technician training roadmaps and KPIs, drafted standard operating procedures for complex electric-truck repairs, and conducted qualitative service research.',
+      'Supported technical training coordination, workflow documentation, and cross-functional stakeholder alignment within service operations (details kept broad under NDA).',
   },
   {
     period: 'Mar 2023 – May 2023',
@@ -360,7 +384,7 @@ export const experience: ExperienceItem[] = [
     organization: 'UC Davis Air Quality Research Center',
     location: 'Davis, CA',
     summary:
-      'Authored Arduino firmware, designed and reviewed a band-pass filter circuit for a low-cost wind sensor prototype, and analyzed data in R and Windrose.',
+      'Developed Arduino firmware and band-pass filter circuitry for a ~$75 drag anemometer, analyzed field data in R and MATLAB, and co-presented findings at A&WMA 2022.',
   },
   {
     period: 'May 2021 – Aug 2021',
@@ -423,30 +447,36 @@ export const leadership: LeadershipItem[] = [
 ];
 
 export const methodsAndCertifications = {
-  inferredTools: [
-    'R (multivariate statistical modeling)',
-    'Windrose',
-    'Arduino',
-    'Analog band-pass filter circuit design',
-    'Building-automation controls & commissioning',
-    'AutoCAD & Visio',
-    'Energy Star Portfolio Manager',
-    'Total Cost of Ownership (TCO) & LCA framing',
-    'BOMs, ERP, 5S & Salesforce quality workflows',
+  methods: [
+    'R (RStudio) & MATLAB — multivariate regression & field signal analysis',
+    'Embedded C & Arduino — PIC18 microcontrollers, SPI/UART, Zigbee',
+    'Analog & PCB Design — band-pass filters, op-amp/comparator logic, custom PCBs',
+    'Sensing & RF — strain-gauge load cells, ultrasonic arrays, HF/UHF RFID, 2.4 GHz telemetry',
+    'Facility Controls — sequences of operation, central utility plant monitoring, commissioning',
+    'Life-Cycle & Techno-Economic Modeling — TCO, accounting uncertainty, energy auditing',
+    'Engineering CAD & Benchmarking — AutoCAD, Visio, Energy Star Portfolio Manager',
+    'Manufacturing Systems — BOMs, process routing, ERP & 5S',
   ],
-  skillsNote: 'Dedicated verified Skills inventory (e.g., Python, MATLAB, LCA software) [TO CONFIRM].',
-  certifications: [
+  certificationsAndHonors: [
     'Certified Associate in Project Management (CAPM), Project Management Institute',
-    'OSHA 30-Hour General Industry Training',
     'PEERRS Responsible Conduct of Research and Scholarship (RCRS) Training, University of Michigan',
+    'OSHA 30-Hour General Industry Training',
     'National OSHA Foundation Certification in Diversity, Equity, and Inclusion',
+    'IKEA Scholar (2013–2016)',
+    'Dean’s Scholastic Honors Award, Pittsburg State University (2016)',
   ],
-  awardsNote: 'Awards, fellowships, and honors [TO CONFIRM — none listed on current resume].',
 };
 
-export const pendingProfiles: PendingProfile[] = [
-  { label: 'LinkedIn', status: 'URL [TO CONFIRM]' },
-  { label: 'Google Scholar', status: '[TO CONFIRM]' },
-  { label: 'ORCID', status: '[TO CONFIRM]' },
-  { label: 'Curriculum Vitae (PDF)', status: '[TBD]' },
+export const profileLinks: ProfileLink[] = [
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/adas-green/',
+    displayText: 'linkedin.com/in/adas-green',
+  },
+  {
+    label: 'Environmental Research Letters (2026)',
+    href: 'https://doi.org/10.1088/1748-9326/ae38f8',
+    displayText: 'doi.org/10.1088/1748-9326/ae38f8',
+  },
+  { label: 'Curriculum Vitae', status: 'Available via email' },
 ];

@@ -17,7 +17,7 @@ const { study } = Astro.props;
 ---
 
 <Layout
-  title={`${study.title} — Case Study [TBD] | Antara Das Green`}
+  title={`${study.title} — Case Study | Antara Das Green`}
   description={study.summary}
   isHome={false}
 >
@@ -28,7 +28,7 @@ const { study } = Astro.props;
       </a>
 
       <header class="case-page-header">
-        <p class="eyebrow tabular-nums">Case Study {study.index} · [{study.status}]</p>
+        <p class="eyebrow tabular-nums">Case Study {study.index} · {study.badge}</p>
         <h1 id="main-heading" class="case-page-title" tabindex="-1">
           {study.title}
         </h1>
@@ -45,33 +45,32 @@ const { study } = Astro.props;
           <dd class="tabular-nums">{study.period}</dd>
         </div>
         <div>
-          <dt>Template Status</dt>
-          <dd>Outline / [{study.status}]</dd>
+          <dt>Domain</dt>
+          <dd>{study.tags.slice(0, 2).join(' · ')}</dd>
         </div>
       </dl>
 
-      <section class="subsection">
-        <h2>Verified Scope</h2>
-        <ul class="bullet-list">
-          {study.verifiedPoints.map((point) => (
-            <li>{point}</li>
-          ))}
-        </ul>
-      </section>
+      {study.sections.map((section) => (
+        <section class="subsection">
+          <h2>{section.heading}</h2>
+          <ul class="bullet-list">
+            {section.bullets.map((bullet) => (
+              <li>{bullet}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
 
-      <section class="tbd-panel">
-        <div class="tbd-panel-header">
-          <h2>Planned Case Study Outline</h2>
-          <span class="status-pill">{study.status}</span>
-        </div>
-
-        {study.tbdSections.map((slot) => (
-          <div class="tbd-slot">
-            <h3>{slot.heading}</h3>
-            <p>{slot.prompt}</p>
-          </div>
-        ))}
-      </section>
+      {study.artifactLink && (
+        <section class="subsection">
+          <h2>Published Artifact</h2>
+          <p class="publication-doi">
+            <a href={study.artifactLink.href} target="_blank" rel="noopener noreferrer">
+              {study.artifactLink.label} <span aria-hidden="true">↗</span>
+            </a>
+          </p>
+        </section>
+      )}
 
       <p>
         <a class="back-link" href="/#case-studies">

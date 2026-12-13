@@ -14,6 +14,7 @@
     --color-border-strong: #68665f;
     --color-accent: #1b4338;
     --color-accent-subtle: #e7eeeb;
+    --color-lavender: #7b4bb7;
     --color-focus: #1b4338;
 
     /* Typography */
@@ -49,6 +50,7 @@
       --color-border-strong: #8e8b82;
       --color-accent: #8cc5b0;
       --color-accent-subtle: #1e2d27;
+      --color-lavender: #cfaef5;
       --color-focus: #a6dac6;
     }
   }

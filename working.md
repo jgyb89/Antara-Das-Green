@@ -71,23 +71,22 @@ Synthesized from Antara's PhD research abstract summary and resume research inte
 ## e. Checklist of Open Items & Information Needed from Antara
 
 ### Positioning & Research Scope
-- [ ] Reconcile resume Academic Profile ("seeking doctoral research in environmental science and sustainability") with ECE / sustainable computing infrastructure positioning `[TO CONFIRM]`.
-- [ ] Confirm whether to include a subtle reference to ECE doctoral research alignment or keep framing strictly discipline-based `[TO CONFIRM]`.
-- [ ] Confirm what level of detail from the PFAS / data-center abstract can be published publicly now vs. kept high-level while manuscripts or applications are in progress `[TO CONFIRM]`.
+- [x] Reconcile resume Academic Profile with ECE / sustainable computing infrastructure positioning (coupling semiconductor PFAS/LCA with facility thermal controls & power-grid load shifting per SOP).
+- [x] Confirm whether to include a subtle reference to ECE doctoral research alignment while keeping the public site institution-agnostic.
+- [ ] Confirm any additional detail or preprints from the PFAS / data-center work for future public release `[TO CONFIRM]`.
 
 ### Academic Credentials & Background
-- [ ] Confirm exact graduation months, optional GPAs, faculty advisors/PIs (e.g., confirm Center for Sustainable Systems advisor), and M.S./M.S.E. thesis or capstone titles `[TO CONFIRM]`.
-- [ ] Confirm relevant graduate/undergraduate coursework in electronics, thermal/mechanical systems, controls, and sustainability `[TO CONFIRM]`.
-- [ ] Clarify affiliation context for UC Davis Air Quality Research Center (Aug 2021 – May 2022: post-baccalaureate, visiting researcher, or course-linked research?) `[TO CONFIRM]`.
-- [ ] Confirm awards, honors, fellowships, scholarships, or grants (none currently listed on resume; confirm whether to omit section) `[TO CONFIRM]`.
+- [x] Confirm degree specializations and B.S. senior thesis title (M.S.E. Manufacturing specialization; B.S. Aerospace emphasis; Senior Thesis: CAFS Autonomous Firefighter-Assistance Rover).
+- [ ] Confirm exact graduation months and faculty advisors/PIs (e.g., Center for Sustainable Systems advisor) `[TO CONFIRM]`.
+- [x] Confirm awards and honors (`IKEA Scholar 2013–2016`; `Dean's Scholastic Honors Award, Pittsburg State University 2016`).
 
 ### Skills, Projects & NDA-Safe Artifacts
-- [ ] Provide a verified Skills list (no dedicated Skills section on resume): confirm programming languages beyond R/Arduino (e.g., Python, MATLAB, SQL), LCA tools (OpenLCA, SimaPro, GREET), controls/protocols (BACnet, Modbus), CAD/circuit/simulation tools, and Git `[TO CONFIRM]`.
-- [ ] Identify NDA-safe project highlights and any shareable artifacts (UC Davis wind sensor schematic/code/plots, UM used-EV TCO figures/repo, UM campus energy audit summary, academic capstone projects) `[TO CONFIRM]`.
-- [ ] Confirm public-safe scope for Sunbelt Controls, Tesla, Fluence Energy, and HBD/Thermoid descriptions `[TO CONFIRM]`.
+- [x] Confirm programming languages and hardware/controls tools from primary decks & SOP (`R/RStudio`, `MATLAB`, `Embedded C`, `PIC18`, `Arduino/Zigbee`, `Custom PCB`, `AutoCAD`, `Visio`, `Energy Star Portfolio Manager`).
+- [x] Document verified project highlights (U-M 260,000-listing used-EV TCO study, UC Davis ~$75 drag anemometer & A&WMA 2022 presentation, Sunbelt Controls / Microsoft Mountain View all-electric central utility plant & U-M $10M LED audits, CAFS autonomous rover thesis).
+- [x] Confirm public-safe scope for Tesla (`Program Manager` & `Program Management Intern` kept broad under NDA).
 
 ### Publications, Profiles & Assets
-- [ ] Provide verified URLs for LinkedIn (text appears on resume without visible URL), Google Scholar, ORCID, and GitHub (if used) `[TO CONFIRM]`.
-- [ ] Confirm any manuscripts in preparation/under review, conference posters/talks, or technical reports `[TO CONFIRM]`.
-- [ ] Provide a professional headshot (optional, recommended for academic sites) and confirm public contact details (keep `dasgreen@umich.edu` vs. personal/domain email; omit phone `620-704-7446` on public pages?) `[TO CONFIRM]`.
-- [ ] Provide sanitized downloadable PDF CV and confirm preferred custom domain and static host (GitHub Pages / Cloudflare Pages / Netlify) `[TO CONFIRM]`.
+- [x] Verify LinkedIn URL (`https://www.linkedin.com/in/adas-green/`) and 2022 A&WMA conference presentation (`Robust and Low Cost Drag Anemometer`).
+- [ ] Confirm Google Scholar, ORCID, and GitHub URLs if public profiles exist `[TO CONFIRM]`.
+- [ ] Provide a professional headshot to replace `public/images/portrait-placeholder.svg` `[TO CONFIRM]`.
+- [ ] Provide sanitized downloadable PDF CV (`public/files/Antara_Das_Green_CV.pdf`) and confirm static hosting/custom domain `[TO CONFIRM]`.
