@@ -1,5 +1,5 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
 import {
   caseStudies,
   education,
@@ -12,7 +12,7 @@ import {
   researchIntro,
   researchThreads,
   teaching,
-} from '../data/portfolio';
+} from "../data/portfolio";
 ---
 
 <Layout
@@ -20,16 +20,33 @@ import {
   description={profile.tagline}
   isHome={true}
 >
-  <!-- Hero: Name on left, placeholder profile image on right -->
+  <!-- Hero: Name on left, profile image on right -->
   <section class="hero">
     <div class="container hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">{profile.roleLabel}</p>
+      <p class="eyebrow hero-eyebrow">{profile.roleLabel}</p>
+
+      <div class="hero-header-row">
+        <figure class="hero-portrait">
+          <img
+            src="/images/Photo-Antara.jpeg"
+            alt="Portrait of Antara Das Green"
+            width="1536"
+            height="1024"
+            fetchpriority="high"
+          />
+          <figcaption>
+            <span>{profile.location}</span>
+          </figcaption>
+        </figure>
+
         <h1 id="main-heading" class="hero-name" tabindex="-1">
           {profile.firstName}
           <br />
           {profile.lastName}
         </h1>
+      </div>
+
+      <div class="hero-copy">
         <p class="hero-lead">{profile.tagline}</p>
 
         <ul class="hero-credentials" role="list">
@@ -50,20 +67,6 @@ import {
           </a>
         </div>
       </div>
-
-      <figure class="hero-portrait">
-        <img
-          src="/images/portrait-placeholder.svg"
-          alt="Placeholder frame for portrait of Antara Das Green"
-          width="800"
-          height="1000"
-          fetchpriority="high"
-        />
-        <figcaption>
-          <span>{profile.location}</span>
-          <span>Portrait placeholder</span>
-        </figcaption>
-      </figure>
     </div>
   </section>
 
@@ -82,7 +85,9 @@ import {
         <ol class="research-grid" role="list">
           {researchThreads.map((thread) => (
             <li class="research-item">
-              <span class="research-item-index tabular-nums">{thread.index}</span>
+              <span class="research-item-index tabular-nums">
+                {thread.index}
+              </span>
               <h3>{thread.title}</h3>
               <p>{thread.description}</p>
             </li>
@@ -99,7 +104,8 @@ import {
         <span class="eyebrow tabular-nums">02</span>
         <h2>Selected Case Studies</h2>
         <p class="note-text">
-          Selected research, instrumentation, facility controls, and embedded hardware projects.
+          Selected research, instrumentation, facility controls, and embedded
+          hardware projects.
         </p>
       </div>
 
@@ -129,7 +135,9 @@ import {
 
                 <div class="case-aside">
                   <span class="status-pill">{study.badge}</span>
-                  <span class="case-arrow" aria-hidden="true">→</span>
+                  <span class="case-arrow" aria-hidden="true">
+                    →
+                  </span>
                 </div>
               </article>
             </li>
@@ -155,11 +163,12 @@ import {
               {pub.citationPrefix}
               <strong>{pub.authorHighlight}</strong>
               {pub.citationSuffix}
-              <cite>{pub.journal}</cite>, <span class="tabular-nums">{pub.volumeIssuePage}</span>
+              <cite>{pub.journal}</cite>,{" "}
+              <span class="tabular-nums">{pub.volumeIssuePage}</span>
             </p>
             {pub.doiUrl && (
               <p class="publication-doi tabular-nums">
-                DOI:{' '}
+                DOI:{" "}
                 <a href={pub.doiUrl} target="_blank" rel="noopener noreferrer">
                   {pub.doiLabel}
                 </a>
@@ -264,9 +273,11 @@ import {
             <div>
               <p class="eyebrow">Certifications &amp; Honors</p>
               <ul class="bullet-list bullet-list--spaced">
-                {methodsAndCertifications.certificationsAndHonors.map((item) => (
-                  <li>{item}</li>
-                ))}
+                {methodsAndCertifications.certificationsAndHonors.map(
+                  (item) => (
+                    <li>{item}</li>
+                  ),
+                )}
               </ul>
             </div>
           </div>
@@ -289,6 +300,11 @@ import {
             <p class="eyebrow">Direct Email</p>
             <p class="contact-email">
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            </p>
+            <p class="contact-email">
+              <a href={`mailto:${profile.emailPersonal}`}>
+                {profile.emailPersonal}
+              </a>
             </p>
             <p class="note-text">{profile.location}</p>
           </div>

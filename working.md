@@ -88,5 +88,5 @@ Synthesized from Antara's PhD research abstract summary and resume research inte
 ### Publications, Profiles & Assets
 - [x] Verify LinkedIn URL (`https://www.linkedin.com/in/adas-green/`) and 2022 A&WMA conference presentation (`Robust and Low Cost Drag Anemometer`).
 - [ ] Confirm Google Scholar, ORCID, and GitHub URLs if public profiles exist `[TO CONFIRM]`.
-- [ ] Provide a professional headshot to replace `public/images/portrait-placeholder.svg` `[TO CONFIRM]`.
+- [x] Provide a professional headshot (`public/images/Photo-Antara.jpeg`).
 - [ ] Provide sanitized downloadable PDF CV (`public/files/Antara_Das_Green_CV.pdf`) and confirm static hosting/custom domain `[TO CONFIRM]`.

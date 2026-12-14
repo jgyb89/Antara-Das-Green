@@ -80,14 +80,15 @@ export const profile = {
   roleLabel: 'Interdisciplinary Engineer & Sustainability Researcher',
   tagline:
     'Linking upstream semiconductor fabrication, facility thermal controls, and regional power-grid dynamics to quantify and reduce the life-cycle environmental footprint of AI computing infrastructure.',
-  location: 'Pleasanton, California',
+  location: 'Dublin, California',
   email: 'dasgreen@umich.edu',
+  emailPersonal: `adgreen023@gmail.com`,
   credentialsSummary: [
-    'M.S. & M.S.E. (Manufacturing), University of Michigan',
+    'M.S.E. (Manufacturing) & M.S., University of Michigan',
     'B.S. Electronics Engineering Technology, Pittsburg State University',
   ],
   positioningNote:
-    'Prospective doctoral research in Electrical & Computer Engineering — coupling device-level manufacturing sustainability with grid-interactive facility controls.',
+    'Seeking doctoral research in Electrical & Computer Engineering — sustainable computing architectures, semiconductor lifecycle assessment, and grid-interactive data-center controls.',
 } as const;
 
 export const researchIntro =
@@ -324,10 +325,10 @@ export const education: EducationItem[] = [
     period: '2022 – 2025',
     institution: 'University of Michigan',
     degrees: [
-      'M.S. in Environment and Sustainability',
       'M.S.E. in Mechanical Engineering (Manufacturing)',
+      'M.S. in Environment and Sustainability',
     ],
-    notes: '',
+    notes: 'GPA 3.85',
   },
   {
     period: '2016 – 2019',
@@ -339,7 +340,7 @@ export const education: EducationItem[] = [
 
 export const experience: ExperienceItem[] = [
   {
-    period: 'Jul 2026 – Present',
+    period: 'Jun 2026 – Present',
     role: 'Project Engineer',
     organization: 'Sunbelt Controls',
     location: 'Pleasanton, CA',
@@ -413,9 +414,9 @@ export const teaching: TeachingItem[] = [
   },
   {
     period: 'Aug 2024 – Dec 2024',
-    role: 'Graduate Teaching Assistant, Research',
-    unit: 'MRADS Program, University of Michigan',
-    detail: 'Taught Intro to Research Experience for a 120-student undergraduate cohort and hosted office hours.',
+    role: 'Graduate Student Instructor',
+    unit: 'College of Literature, Science, & Arts (MRADS), University of Michigan',
+    detail: 'Supported Intro to Research Experience for a 120-student undergraduate cohort and hosted office hours.',
   },
   {
     period: 'Aug 2023 – Dec 2023',
@@ -458,12 +459,14 @@ export const methodsAndCertifications = {
     'Manufacturing Systems — BOMs, process routing, ERP & 5S',
   ],
   certificationsAndHonors: [
+    'Nominee, Women in Science and Engineering (WISE) Honors Award, University of Michigan (Mar 2025)',
+    '3rd Place, Pittsburg State University Research Colloquium, Undergraduate Research (Apr 2019)',
+    'IKEA Scholar (2013–2016)',
+    'Dean’s Scholastic Honors Award, Pittsburg State University (2016)',
     'Certified Associate in Project Management (CAPM), Project Management Institute',
     'PEERRS Responsible Conduct of Research and Scholarship (RCRS) Training, University of Michigan',
     'OSHA 30-Hour General Industry Training',
     'National OSHA Foundation Certification in Diversity, Equity, and Inclusion',
-    'IKEA Scholar (2013–2016)',
-    'Dean’s Scholastic Honors Award, Pittsburg State University (2016)',
   ],
 };
 
