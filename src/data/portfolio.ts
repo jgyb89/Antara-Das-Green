@@ -79,7 +79,8 @@ export const profile = {
   lastName: 'Das Green',
   roleLabel: 'Interdisciplinary Engineer & Sustainability Researcher',
   tagline:
-    'Linking upstream semiconductor fabrication, facility thermal controls, and regional power-grid dynamics to quantify and reduce the life-cycle environmental footprint of AI computing infrastructure.',
+    'Specialized training in Environmental Sustainability and Mechanical Engineering, and an undergraduate foundation in Electronics Engineering Technology. Research experience includes quantitative modeling, circuit and sensor prototyping, market analysis, and energy audits. Seeking doctoral research in Electrical and Computer Engineering focused on sustainable computing architectures, semiconductor lifecycle assessment, and grid-interactive data-center controls.',
+    
   location: 'Dublin, California',
   email: 'dasgreen@umich.edu',
   emailPersonal: `adgreen023@gmail.com`,
