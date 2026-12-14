@@ -92,77 +92,39 @@ export const profile = {
 } as const;
 
 export const researchIntro =
-  'Most sustainability analyses of computing evaluate upstream hardware manufacturing or downstream electricity consumption in isolation. My work links both domains—weighing semiconductor fabrication, persistent fluorinated chemistries (PFAS), facility cooling dynamics, and power-grid interactions within unified life-cycle models.';
+  'Trained across electronics engineering, mechanical manufacturing, and environmental sustainability, my research examines how engineered hardware, buildings, and mobility systems perform in practice—and how to measure and reduce their environmental footprint. Across field instrumentation, statistical modeling, and facility controls, I bridge physical engineering design with rigorous life-cycle and sustainability analysis.';
 
 export const researchThreads: ResearchThread[] = [
   {
     index: '01',
-    title: 'Semiconductor Fabrication & PFAS Lifecycle',
+    title: 'Environmental Sustainability & Life-Cycle Systems',
     description:
-      'Quantifying embodied carbon, material choices, and persistent per- and polyfluoroalkyl substances (PFAS) in chip manufacturing so environmental trade-offs inform early architecture and process decisions rather than post-deployment audits.',
+      'Applying life-cycle thinking, multivariate statistical modeling, and techno-economic analysis to evaluate the environmental and affordability trade-offs of emerging technologies—from electrified transportation and used-EV total cost of ownership to energy and material flows across engineered systems.',
   },
   {
     index: '02',
-    title: 'Data-Center Thermal Controls & Cooling Systems',
+    title: 'Environmental Sensing & Embedded Hardware',
     description:
-      'Evaluating fluorinated working fluids in two-phase and immersion cooling alongside real-world thermal plant inertia, control logic, and operational constraints in energy-intensive facilities.',
+      'Designing and field-validating low-cost, resilient instrumentation and embedded systems—combining analog signal conditioning, custom PCB and microcontroller design, and wireless telemetry to expand air-quality monitoring and autonomous sensing in demanding environments.',
   },
   {
     index: '03',
-    title: 'Grid-Interactive AI Compute & Load Shifting',
+    title: 'Building Energy Systems & Facility Controls',
     description:
-      'Modeling how facility-level curtailment, spatial or temporal load shifting, and market incentives interact with regional grid stress—testing net life-cycle emissions reductions against hardware wear.',
+      'Investigating how building automation, all-electric central utility plants, and campus-scale energy auditing lower operational energy and water demand—connecting thermal dynamics and control-loop performance with practical decarbonization strategies.',
   },
   {
     index: '04',
-    title: 'Emission Mitigation & Hardware Longevity',
+    title: 'Manufacturing, Materials & Sustainable Infrastructure',
     description:
-      'Assessing capture, destruction, and substitution pathways (activated carbon, ion exchange, thermal/catalytic oxidation, incineration), hardware lifetime extension, and supply-chain flow transparency under accounting uncertainty.',
+      'Examining how manufacturing processes, material selection, and operational reliability shape long-term resource use—linking upstream production engineering and hardware longevity to cleaner industrial, mobility, and computing infrastructure.',
   },
 ];
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: 'pfas-data-center-infrastructure',
-    index: '01',
-    title: 'Life-Cycle & PFAS Footprint of AI Computing Infrastructure',
-    period: 'Doctoral Research Direction',
-    context: 'Sustainable Computing & Power Systems',
-    badge: 'Research Focus',
-    summary:
-      'Unified life-cycle framework coupling semiconductor PFAS and embodied-carbon accounting with facility cooling controls and grid-interactive data-center operations.',
-    tags: [
-      'Semiconductor PFAS',
-      'Two-Phase Cooling',
-      'Grid-Interactive Compute',
-      'LCA Optimization',
-    ],
-    sections: [
-      {
-        heading: 'Problem & Coupled System Boundary',
-        bullets: [
-          'Evaluates upstream hardware fabrication, facility cooling loops, end-of-life hardware management, and regional power-grid operation as a single coupled system rather than isolated stages.',
-          'Addresses persistent fluorinated chemistries (PFAS) across chip manufacturing and immersion/two-phase cooling alongside embodied carbon and water/energy intensity.',
-        ],
-      },
-      {
-        heading: 'Analytical Framework & Mitigation Pathways',
-        bullets: [
-          'Weighs material choices, PFAS capture and destruction technologies (activated carbon, ion exchange, high-temperature incineration, thermal/catalytic oxidation), and substitution trade-offs under supply-chain accounting uncertainty.',
-          'Models how physical thermal inertia and facility control constraints govern whether temporal or spatial compute load-shifting lowers net life-cycle impacts without accelerating hardware wear.',
-        ],
-      },
-      {
-        heading: 'Design-Stage Decision Support',
-        bullets: [
-          'Targets pre-deployment visibility so device architects, facility engineers, and grid planners can evaluate hardware longevity and environmental trade-offs early in system design.',
-        ],
-      },
-    ],
-  },
-  {
     slug: 'used-ev-tco-modeling',
-    index: '02',
+    index: '01',
     title: 'Used Electric Vehicle Depreciation & 17-City TCO Modeling',
     period: 'Dec 2022 – Apr 2025',
     context: 'Center for Sustainable Systems, University of Michigan',
@@ -199,7 +161,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'low-cost-wind-sensor',
-    index: '03',
+    index: '02',
     title: 'Low-Cost Drag Anemometer for Remote Air-Quality Networks',
     period: 'Aug 2021 – May 2022',
     context: 'UC Davis Air Quality Research Center',
@@ -232,39 +194,40 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'facility-controls-and-energy-systems',
-    index: '04',
-    title: 'All-Electric Central Utility Plant Controls & Campus Energy Audits',
-    period: '2023 – Present',
-    context: 'Sunbelt Controls & University of Michigan',
-    badge: 'Facility Controls',
+    index: '03',
+    title: 'Campus Energy Audits & Building Energy Systems',
+    period: 'Mar 2023 – May 2023',
+    context: 'Office of Campus Sustainability, University of Michigan',
+    badge: 'Energy Audits',
     summary:
-      'Commissioning and system monitoring for commercial and all-electric central utility plant infrastructure alongside eight-building campus energy audits supporting $10M in LED retrofits.',
-    tags: ['Central Utility Plant', 'Sequences of Operation', 'Energy Auditing', 'AutoCAD & Visio'],
+      'Building-level energy efficiency and expenditure audits across eight University of Michigan residence and academic buildings supporting $10M in LED retrofit proposals.',
+    tags: ['Energy Auditing', 'AutoCAD & Visio', 'Energy Star Portfolio Manager', 'LED Retrofits'],
     sections: [
-      {
-        heading: 'All-Electric Central Utility Plant & Critical Controls',
-        bullets: [
-          'Analyzes electrical and mechanical drawings, sequences of operation, and end-device specifications across healthcare facilities and Silicon Valley campuses at Sunbelt Controls.',
-          'Supported controls and live system monitoring at Microsoft’s Silicon Valley campus (Mountain View) for an all-electric central utility plant serving campus heating/cooling under low-energy and net-zero non-potable-water targets.',
-        ],
-      },
       {
         heading: 'Campus-Scale Energy Auditing',
         bullets: [
-          'Conducted energy efficiency and expenditure audits across eight University of Michigan residence and academic buildings using AutoCAD, Visio, and Energy Star Portfolio Manager, supporting $10 million in LED upgrade proposals.',
+          'Conducted energy efficiency and expenditure audits across eight University of Michigan residence and academic buildings with the Office of Campus Sustainability.',
+          'Evaluated lighting loads, facility layouts, and baseline utility performance to identify high-impact conservation opportunities across campus buildings.',
         ],
       },
       {
-        heading: 'Research Bridge to Data-Center Infrastructure',
+        heading: 'Benchmarking, Documentation & Retrofit Scope',
         bullets: [
-          'Grounds theoretical energy-system models in physical thermal-plant inertia, control-loop response limits, and third-party commissioning constraints.',
+          'Used AutoCAD, Visio, and Energy Star Portfolio Manager to document building systems, benchmark energy performance, and quantify projected savings.',
+          'Compiled technical audit findings supporting $10 million in campus-wide LED upgrade proposals.',
+        ],
+      },
+      {
+        heading: 'Systems & Sustainability Perspective',
+        bullets: [
+          'Connects building-level energy benchmarking and capital retrofit planning to institutional decarbonization and long-term operational efficiency.',
         ],
       },
     ],
   },
   {
     slug: 'autonomous-fire-safety-rover',
-    index: '05',
+    index: '04',
     title: 'Autonomous Fire-Safety Reconnaissance Rover (CAFS)',
     period: '2018 – 2019',
     context: 'Pittsburg State University · B.S. Senior Thesis',

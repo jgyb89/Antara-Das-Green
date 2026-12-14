@@ -164,6 +164,18 @@
     gap: 0.75rem;
   }
 
+  .section-heading-image {
+    inline-size: 100%;
+    max-inline-size: 18rem;
+    block-size: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center top;
+    margin-block: 0.25rem;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+  }
+
   .section-body-col {
     display: flex;
     flex-direction: column;
@@ -179,6 +191,10 @@
     .section-heading-col {
       position: sticky;
       inset-block-start: 5.5rem;
+    }
+
+    .section-heading-image {
+      max-inline-size: none;
     }
   }
 }
@@ -775,7 +791,7 @@
 
   .timeline-org {
     font-size: var(--text-sm);
-    color: var(--color-muted);
+    color: var(--color-lavender);
   }
 
   .timeline-summary {
@@ -880,6 +896,7 @@
     padding-block: 0.75rem;
     border-block-end: 1px solid var(--color-border);
     font-size: var(--text-sm);
+    color: var(--color-lavender);
   }
 
   .pending-row a {
@@ -989,6 +1006,7 @@
     .status-pill,
     .tag,
     .hero-portrait img,
+    .section-heading-image,
     .site-menu,
     .menu-button {
       border-color: CanvasText;
