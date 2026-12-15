@@ -298,7 +298,7 @@ export const education: EducationItem[] = [
     period: '2016 – 2019',
     institution: 'Pittsburg State University',
     degrees: ['B.S. in Electronics Engineering Technology (Aerospace Engineering emphasis)'],
-    notes: 'Senior Thesis: Autonomous Firefighter-Assistance Rover (CAFS).',
+    notes: '',
   },
 ];
 
@@ -416,21 +416,19 @@ export const methodsAndCertifications = {
     'R (RStudio) & MATLAB — multivariate regression & field signal analysis',
     'Embedded C & Arduino — PIC18 microcontrollers, SPI/UART, Zigbee',
     'Analog & PCB Design — band-pass filters, op-amp/comparator logic, custom PCBs',
-    'Sensing & RF — strain-gauge load cells, ultrasonic arrays, HF/UHF RFID, 2.4 GHz telemetry',
     'Facility Controls — sequences of operation, central utility plant monitoring, commissioning',
-    'Life-Cycle & Techno-Economic Modeling — TCO, accounting uncertainty, energy auditing',
     'Engineering CAD & Benchmarking — AutoCAD, Visio, Energy Star Portfolio Manager',
     'Manufacturing Systems — BOMs, process routing, ERP & 5S',
   ],
   certificationsAndHonors: [
-    'Nominee, Women in Science and Engineering (WISE) Honors Award, University of Michigan (Mar 2025)',
-    '3rd Place, Pittsburg State University Research Colloquium, Undergraduate Research (Apr 2019)',
-    'IKEA Scholar (2013–2016)',
-    'Dean’s Scholastic Honors Award, Pittsburg State University (2016)',
     'Certified Associate in Project Management (CAPM), Project Management Institute',
+    'Nominee, Women in Science and Engineering (WISE) Honors Award, University of Michigan (Mar 2025)',
     'PEERRS Responsible Conduct of Research and Scholarship (RCRS) Training, University of Michigan',
     'OSHA 30-Hour General Industry Training',
     'National OSHA Foundation Certification in Diversity, Equity, and Inclusion',
+    '3rd Place, Pittsburg State University Research Colloquium, Undergraduate Research (Apr 2019)',
+    'Dean’s Scholastic Honors Award, Pittsburg State University (2016)',
+    'IKEA Scholar (2013–2016)',
   ],
 };
 
