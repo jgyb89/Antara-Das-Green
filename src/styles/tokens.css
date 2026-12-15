@@ -19,7 +19,9 @@
 
     /* Typography */
     --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
-    --font-sans: "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-sans:
+      "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
 
     /* Fluid Type Scale (max <= 2.5x min across all clamp declarations) */
     --text-hero: clamp(3rem, 1.35rem + 5.2vw, 6.5rem);
@@ -35,7 +37,7 @@
     --measure: 60ch;
     --container-max: 74rem;
     --space-section: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
-    --space-gutter: clamp(1.25rem, 4vw, 3.5rem);
+    --space-gutter: clamp(2rem, 6vw, 5.5rem);
     --radius-sm: 2px;
   }
 

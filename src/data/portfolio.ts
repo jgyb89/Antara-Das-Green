@@ -79,7 +79,7 @@ export const profile = {
   lastName: 'Das Green',
   roleLabel: 'Interdisciplinary Engineer & Sustainability Researcher',
   tagline:
-    'Specialized training in Environmental Sustainability and Mechanical Engineering, and an undergraduate foundation in Electronics Engineering Technology. Research experience includes quantitative modeling, circuit and sensor prototyping, market analysis, and energy audits. Seeking doctoral research in Electrical and Computer Engineering focused on sustainable computing architectures, semiconductor lifecycle assessment, and grid-interactive data-center controls.',
+    'Specialized training in Environmental Sustainability and Mechanical Engineering, and an undergraduate foundation in Electronics Engineering Technology. Research experience includes quantitative modeling, circuit and sensor prototyping, market analysis, and energy audits.',
     
   location: 'Dublin, California',
   email: 'dasgreen@umich.edu',
