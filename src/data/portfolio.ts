@@ -85,7 +85,7 @@ export const profile = {
   email: 'dasgreen@umich.edu',
   emailPersonal: `adgreen023@gmail.com`,
   credentialsSummary: [
-    'M.S.E. (Manufacturing) & M.S., University of Michigan',
+    'M.S.E. Mechanical Engineering & M.S. Environmental Sustainability, University of Michigan',
     'B.S. Electronics Engineering Technology, Pittsburg State University',
   ],
   positioningNote:
@@ -93,7 +93,7 @@ export const profile = {
 } as const;
 
 export const researchIntro =
-  'Trained across electronics engineering, mechanical manufacturing, and environmental sustainability, my research examines how engineered hardware, buildings, and mobility systems perform in practice—and how to measure and reduce their environmental footprint. Across field instrumentation, statistical modeling, and facility controls, I bridge physical engineering design with rigorous life-cycle and sustainability analysis.';
+  'Trained across electronics engineering, mechanical manufacturing, and environmental sustainability, my work examines how engineered hardware, buildings, and mobility systems perform in practice—and how to measure and reduce their environmental footprint. Across field instrumentation, statistical modeling, and facility controls, I bridge physical engineering design with rigorous life-cycle and sustainability analysis.';
 
 export const researchThreads: ResearchThread[] = [
   {
@@ -106,7 +106,7 @@ export const researchThreads: ResearchThread[] = [
     index: '02',
     title: 'Environmental Sensing & Embedded Hardware',
     description:
-      'Designing and field-validating low-cost, resilient instrumentation and embedded systems—combining analog signal conditioning, custom PCB and microcontroller design, and wireless telemetry to expand air-quality monitoring and autonomous sensing in demanding environments.',
+      'Designing and field-validating low-cost, resilient instrumentation and embedded systems—combining analog signal conditioning, custom PCB, and microcontroller design to expand air-quality monitoring and autonomous sensing in demanding environments.',
   },
   {
     index: '03',
@@ -116,9 +116,9 @@ export const researchThreads: ResearchThread[] = [
   },
   {
     index: '04',
-    title: 'Manufacturing, Materials & Sustainable Infrastructure',
+    title: 'Manufacturing, Materials & Sustainable Operations',
     description:
-      'Examining how manufacturing processes, material selection, and operational reliability shape long-term resource use—linking upstream production engineering and hardware longevity to cleaner industrial, mobility, and computing infrastructure.',
+      'Examining how manufacturing processes, material selection, and operational reliability shape long-term resource use.',
   },
 ];
 
