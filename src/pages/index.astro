@@ -34,16 +34,16 @@ import {
             height="1024"
             fetchpriority="high"
           />
-          <figcaption>
-            <span>{profile.location}</span>
-          </figcaption>
         </figure>
 
-        <h1 id="main-heading" class="hero-name" tabindex="-1">
-          {profile.firstName}
-          <br />
-          {profile.lastName}
-        </h1>
+        <div class="hero-heading-group">
+          <h1 id="main-heading" class="hero-name" tabindex="-1">
+            {profile.firstName}
+            <br />
+            {profile.lastName}
+          </h1>
+          <p class="hero-caption">{profile.location}</p>
+        </div>
       </div>
 
       <div class="hero-copy">
