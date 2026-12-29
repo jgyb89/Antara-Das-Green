@@ -1,92 +1,67 @@
-# Evergreen Portfolio Strategy & Working Guide — Antara Das Green
+# Working State Baseline
 
-## a. Project Objectives
+This file records the approved current state of the **Antara Das Green** portfolio site (`astro` static site) as of December 28, 2026.
 
-- **Primary goal:** Build a clean, evergreen personal academic and engineering portfolio for Antara Das Green that strengthens doctoral applications (including Electrical and Computer Engineering PhD programs) and remains durable across graduate research, fellowships, and long-term technical careers.
-- **Target audiences:** Faculty PIs and PhD admissions committees (ECE, mechanical/thermal engineering, environmental and sustainable systems), research collaborators, and engineering leaders.
-- **Core positioning:** Highlight Antara's verified interdisciplinary trajectory across three pillars:
-  - **Electronics & hardware foundations:** B.S. in Electronics Engineering Technology; analog filter design and Arduino-based environmental sensor prototyping.
-  - **Mechanical, controls & systems engineering:** M.S.E. in Mechanical Engineering; building-automation controls engineering, EV service scaling, and manufacturing process engineering.
-  - **Quantitative sustainability & lifecycle analysis:** M.S. in Environment and Sustainability; multivariate statistical modeling in R, campus energy audits, and peer-reviewed total cost of ownership (TCO) research.
-- **Institution-agnostic ECE alignment:** Web search review of the Harvard SEAS ECE PhD Model Program (`https://seas.harvard.edu/electrical-engineering/graduate-program/overview-phd-program/ece-phd-model-program`) confirms a flexible, multidisciplinary structure spanning Devices & Circuits, Computer Engineering, Signals & Information Processing, Control & Robotics, and Photonics & Electromagnetism, alongside technical communication. The portfolio aligns organically with these engineering themes without referencing Harvard-exclusive courses, labs, or claims. *(Raw page HTML was not directly fetched; re-verify on the live page if curriculum details are ever needed offline.)*
+## Build & Deployment
 
-## b. Key Research Discoveries and Themes (Plain-Language Summary)
+- **Framework:** Astro `^7.4.12` (static output to `dist/`)
+- **Build check:** `npm run build` (5 static routes generated)
+- **Repository:** `https://github.com/jgyb89/Antara-Das-Green.git` (`main` branch)
 
-Synthesized from Antara's PhD research abstract summary and resume research interests:
+## Case Study Routes & Content
 
-- **Core engineering problem — PFAS across data center infrastructure:** Perfluoroalkyl and polyfluoroalkyl substances (PFAS) appear across multiple physical stages of modern computing infrastructure, creating persistent environmental challenges as compute demand scales.
-- **Three lifecycle touchpoints under study:**
-  1. **Semiconductor manufacturing:** Use of fluorinated chemistries during chip fabrication processes.
-  2. **Thermal management and cooling systems:** Deployment of fluorinated fluids in two-phase cooling, immersion cooling, and other data-center cooling architectures.
-  3. **End-of-life hardware management:** Persistent chemical fate, handling, and emission risks when servers, chips, and cooling equipment are retired.
-- **Emission control and treatment pathways:** Evaluating technical approaches across **capture, destruction, reduction, and substitution**, including activated carbon adsorption, ion exchange, high-temperature incineration, and thermal/catalytic oxidation.
-- **Substitution feasibility and trade-offs:** Replacing PFAS requires analyzing engineering trade-offs across environmental persistence, thermal/dielectric performance, process reliability, and system efficiency.
-- **System-level drivers and levers:**
-  - **AI-driven infrastructure growth:** Expanding compute and cooling capacity amplifies upstream chemical use and downstream waste streams.
-  - **Hardware lifetime extension:** Extending component and server longevity reduces cumulative material and PFAS demand.
-  - **Supply-chain and flow-data transparency:** Reliable material-flow accounting across semiconductor and data-center supply chains is essential for rigorous environmental assessment and targeted mitigation.
-- **Continuity with broader research interests (from resume):** Connects directly to life-cycle analysis (LCA), environmental assessment of semiconductor manufacturing, sustainable materials/processes, multi-objective optimization for energy-efficient computing, and power-grid/electrification resilience.
+All case study content is defined in `src/data/portfolio.ts` and rendered by `src/pages/case-studies/[slug].astro`:
 
-## c. Working Rules
+1. **`/case-studies/used-ev-tco-modeling/`** — *Depreciation Dynamics of Electric vs. Internal Combustion Engine Vehicles in the U.S. Car Market* (`ERL 2026`)
+   - `Research Question` — rendered as a subtitle (`.lead-prose`, not a bullet)
+   - `Research Objective & Dataset` — bullets
+   - `Quantitative Modeling in R` — bullets
+   - `Outcome` — two `blocks`, each with a clickable lightbox chart image followed by its bullets:
+     - `/images/depreciation-pattern-of-sedans.png`
+     - `/images/vehicle-depreciation-curves-by-type.png`
+   - `Published Journal` — link to *Environmental Research Letters* (`https://doi.org/10.1088/1748-9326/ae38f8`)
 
-- **Evergreen content policy:**
-  - Never include institution-specific pitches, "Applying to [School]" banners, or time-bound admissions language.
-  - Frame bio and headline around durable engineering problems and verified work (e.g., *"Interdisciplinary Engineer & Sustainability Researcher"*), making future transitions (doctoral student, PhD candidate, researcher) single-line edits.
-- **No Harvard-exclusive claims:**
-  - Keep all public pages institution-agnostic.
-  - At most, include a light, optional line noting doctoral research alignment with electrical and computer engineering / sustainable computing infrastructure (`[TO CONFIRM]` with Antara).
-- **Tone and voice:**
-  - Neutral, precise, evidence-led academic-engineering tone suited for faculty and admissions reviewers.
-  - Lead with engineering methods, systems context, and verifiable outcomes; avoid promotional superlatives.
-- **Sourcing, accuracy, and confidentiality rules:**
-  - Never invent credentials, GPAs, coursework, awards, publications, or affiliations. Mark all missing or unverified items as `[TO CONFIRM]`.
-  - Verify employer NDA and confidentiality boundaries before adding technical details, client names, internal metrics, or visuals from Sunbelt Controls, Tesla, Fluence Energy, or HBD/Thermoid beyond public resume statements.
-  - Confirm public disclosure scope for unpublished PFAS/data-center research before posting detailed findings or figures.
-- **Privacy and contact hygiene:**
-  - Confirm whether to omit personal phone number (`620-704-7446`) from public web pages (recommended: keep public web contact limited to email + LinkedIn/ORCID/Google Scholar, and reserve phone number for PDF CV if desired).
-  - Confirm long-term email permanence (`dasgreen@umich.edu` alumni forwarding vs. permanent personal/custom domain email).
-- **File and folder conventions (aligned with existing Astro workspace):**
-  - `working.md` — Living strategy, editorial rules, and open-items tracker at repository root.
-  - `src/pages/` — Top-level static routes (`index.astro`, `about.astro`, `research.astro`, `experience.astro`, `skills.astro`, `publications.astro`, `contact.astro`).
-  - `src/layouts/` — Shared `BaseLayout.astro` with semantic landmarks, page titles, canonical/OpenGraph metadata, and navigation/footer.
-  - `src/components/` — Reusable UI components (`Header.astro`, `Footer.astro`, `ProjectCard.astro`, `PublicationEntry.astro`, `SectionHeading.astro`).
-  - `src/content/` — Typed Astro Content Collections (`projects/`, `publications/`, `research/`) using lowercase `kebab-case.md` files for easy evergreen additions.
-  - `src/styles/` — Design tokens (`tokens.css`) and base/print styles (`global.css`).
-  - `public/files/` — Downloadable static PDFs (e.g., `Antara_Das_Green_CV.pdf`); `src/assets/` for optimized images with mandatory descriptive `alt` text.
+2. **`/case-studies/low-cost-wind-sensor/`** — *Low-Cost Drag Anemometer for Remote Air-Quality Networks* (`A&WMA 2022`)
+   - `Monitoring Motivation (U.S. EPA IMPROVE Network)` — bold non-bullet subtitle (`IMPROVE- Interagency Monitoring of Protected Visual Environments`) + 4 bullets
+   - `Hardware, Signal Conditioning & Field Setup` — bullets + side-by-side `images` row (clickable lightbox, full descriptive `alt` text):
+     - `/images/young-81000-ultrasonic-anemometer.png` (`320 × 407`)
+     - `/images/drag-anemometer-concept.jpg` (`960 × 540`)
+   - `Validation Results & Sensor Diagnostics` — bullets + side-by-side `images` row (clickable lightbox, full descriptive `alt` text including regression statistics and legends):
+     - `/images/results-wind-speed.jpg` (`960 × 540`)
+     - `/images/results-wind-speed-direction.jpg` (`960 × 540`)
 
-## d. Tech / Code Setup Decisions
+3. **`/case-studies/facility-controls-and-energy-systems/`** — *Campus Energy Audits & Building Energy Systems* (`Energy Audits`)
+   - `Campus-Scale Energy Auditing` — bullets
+   - `Benchmarking, Documentation & Retrofit Scope` — bullets
+   - *(Removed `Systems & Sustainability Perspective` section)*
 
-- **Recommended stack:** Build on the **Astro (`^7.4.12`) static site generator** already initialized in this workspace (`package.json`, `astro.config.mjs`, `tsconfig.json`), paired with **semantic HTML and plain CSS with custom properties** (no heavy client-side JS framework).
-- **Rationale:**
-  - **Already scaffolded:** Matches the existing repository (`node >=22.23.4`, `astro ^7.4.12`) and `AGENTS.md` workflow (`astro dev --background`, `astro build`, `astro preview`).
-  - **Zero-JS static output by default:** Delivers fast load times, clean crawlability for academic search, and strong accessibility without runtime bloat.
-  - **Evergreen content updates:** Astro Content Collections allow Antara to add future publications, posters, and projects in plain Markdown/YAML without editing layout code.
-  - **Lean dependency footprint:** Keep interactions CSS-first and respectful of `prefers-reduced-motion`. Note that `gsap` (`^3.15.1`) is currently installed in `package.json`; recommend keeping motion minimal or removing `gsap` unless purposeful, subtle motion is explicitly requested.
-  - **Simple, free hosting:** Static `dist/` build deploys directly to GitHub Pages, Cloudflare Pages, or Netlify with HTTPS and custom domain support.
-- **Visual & UX baseline:**
-  - Clean academic-editorial styling: high-contrast neutral palette (off-white surface, charcoal text, restrained muted navy or slate-teal accent), legible typography (`65–72ch` line measure, tabular numerals for dates/DOIs), generous whitespace.
-  - WCAG 2.1 AA accessibility: semantic landmarks, skip-to-content link, visible focus indicators, `>=4.5:1` text contrast, keyboard-accessible navigation, `prefers-reduced-motion` support.
-  - Mobile-first single-column flow with `>=44px` tap targets and a clean `@media print` stylesheet.
+4. **`/case-studies/civilian-acquirer-for-fire-safety/`** — *Civilian Acquirer for Fire Safety (CAFS)* (`B.S. Thesis`)
+   - `System Objective` — rendered as a subtitle (`.lead-prose`)
+   - `Multi-MCU PCB & Sensor Architecture` — bullets + blueprint drawing (clickable lightbox, full descriptive `alt` text):
+     - `/images/autonomous-rover-blueprint-drawing.jpg` (`717 × 507`)
+   - `Embedded Navigation & Qualification` — rendered as a subtitle (`.lead-prose`)
 
-## e. Checklist of Open Items & Information Needed from Antara
+## UI & Accessibility Conventions
 
-### Positioning & Research Scope
-- [x] Reconcile resume Academic Profile with ECE / sustainable computing infrastructure positioning (coupling semiconductor PFAS/LCA with facility thermal controls & power-grid load shifting per SOP).
-- [x] Confirm whether to include a subtle reference to ECE doctoral research alignment while keeping the public site institution-agnostic.
-- [ ] Confirm any additional detail or preprints from the PFAS / data-center work for future public release `[TO CONFIRM]`.
+- **Single-item sections:** Use `subtitle` (`.lead-prose`) instead of a single-item bullet list.
+- **Bold lead line above bullets:** Use `subtitle` with `subtitleBold: true` alongside `bullets`.
+- **Artifact / journal link heading:** Uses `<h2>Published Journal</h2>` when `study.artifactLink` is present.
+- **Images & lightbox:**
+  - Single stacked figures (`.case-figure`) use `inline-size: 75%` with a white frame (`background: #fff`) and border for legibility in both light and dark modes.
+  - Multi-image rows (`.case-figure-row`) use aspect-ratio-balanced flex items (`--aspect`) so paired portrait/landscape images share a matching height on desktop and stack cleanly at `<= 600px`.
+  - Every case study image is wrapped in `<button class="case-figure-trigger">` and opens in the native `<dialog class="lightbox">` (supports `Escape`, backdrop click, close button, and keyboard focus management).
+  - Every image includes `width`/`height` (for row images) and accessible `alt` text transcribing all visible text, legends, and labels on the image.
 
-### Academic Credentials & Background
-- [x] Confirm degree specializations and B.S. senior thesis title (M.S.E. Manufacturing specialization; B.S. Aerospace emphasis; Senior Thesis: CAFS Autonomous Firefighter-Assistance Rover).
-- [ ] Confirm exact graduation months and faculty advisors/PIs (e.g., Center for Sustainable Systems advisor) `[TO CONFIRM]`.
-- [x] Confirm awards and honors (`IKEA Scholar 2013–2016`; `Dean's Scholastic Honors Award, Pittsburg State University 2016`).
+## Media Assets (`public/images/`)
 
-### Skills, Projects & NDA-Safe Artifacts
-- [x] Confirm programming languages and hardware/controls tools from primary decks & SOP (`R/RStudio`, `MATLAB`, `Embedded C`, `PIC18`, `Arduino/Zigbee`, `Custom PCB`, `AutoCAD`, `Visio`, `Energy Star Portfolio Manager`).
-- [x] Document verified project highlights (U-M 260,000-listing used-EV TCO study, UC Davis ~$75 drag anemometer & A&WMA 2022 presentation, Sunbelt Controls / Microsoft Mountain View all-electric central utility plant & U-M $10M LED audits, CAFS autonomous rover thesis).
-- [x] Confirm public-safe scope for Tesla (`Program Manager` & `Program Management Intern` kept broad under NDA).
-
-### Publications, Profiles & Assets
-- [x] Verify LinkedIn URL (`https://www.linkedin.com/in/adas-green/`) and 2022 A&WMA conference presentation (`Robust and Low Cost Drag Anemometer`).
-- [ ] Confirm Google Scholar, ORCID, and GitHub URLs if public profiles exist `[TO CONFIRM]`.
-- [x] Provide a professional headshot (`public/images/Photo-Antara.jpeg`).
-- [ ] Provide sanitized downloadable PDF CV (`public/files/Antara_Das_Green_CV.pdf`) and confirm static hosting/custom domain `[TO CONFIRM]`.
+- `autonomous-rover-blueprint-drawing.jpg`
+- `depreciation-pattern-of-sedans.png`
+- `drag-anemometer-concept.jpg`
+- `results-wind-speed-direction.jpg`
+- `results-wind-speed.jpg`
+- `vehicle-depreciation-curves-by-type.png`
+- `young-81000-ultrasonic-anemometer.png`
+- `Photo-Antara.jpeg`
+- `portrait-placeholder.svg`
+- `Antara_Michigan_University_RACK_GradExercise_01.jpg` – `04.jpg`
+- `Antara_Tesla_Semi_01.jpg` – `02.jpg`

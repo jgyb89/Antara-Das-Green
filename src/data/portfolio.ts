@@ -4,18 +4,24 @@ export interface ResearchThread {
   description: string;
 }
 
+export interface CaseStudyImage {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+}
+
 export interface CaseStudyBlock {
-  image?: {
-    src: string;
-    alt: string;
-  };
+  image?: CaseStudyImage;
   bullets: string[];
 }
 
 export interface CaseStudySection {
   heading: string;
   subtitle?: string;
+  subtitleBold?: boolean;
   bullets?: string[];
+  images?: CaseStudyImage[];
   blocks?: CaseStudyBlock[];
 }
 
@@ -207,9 +213,15 @@ export const caseStudies: CaseStudy[] = [
     tags: ['Analog Filter Design', 'Arduino & Zigbee', 'R & MATLAB', 'Field Instrumentation'],
     sections: [
       {
-        heading: 'Monitoring Motivation',
-        subtitle:
-          'Designed for the ~160-site IMPROVE Class 1 air-quality network, where off-site wind data limits HYSPLIT pollutant source apportionment and harsh remote climates require low-cost, biannual-maintenance hardware.',
+        heading: 'Monitoring Motivation (U.S. EPA IMPROVE Network)',
+        subtitle: 'IMPROVE- Interagency Monitoring of Protected Visual Environments',
+        subtitleBold: true,
+        bullets: [
+          'Created by the USEPA and AQRC',
+          'Monitoring “Class 1” areas since 1985',
+          '160 sites in U.S. and abroad',
+          'Trends Network',
+        ],
       },
       {
         heading: 'Hardware, Signal Conditioning & Field Setup',
@@ -217,12 +229,40 @@ export const caseStudies: CaseStudy[] = [
           'Measured orthogonal wind drag forces via strain-gauge load cells (~$75 parts cost, zero moving parts), pairing an analog band-pass filter circuit with Arduino acquisition and Zigbee wireless serial logging.',
           'Benchmarked orthogonal-panel and cylindrical drag-body prototypes outdoors at UC Davis against a reference Young 81000 3-axis ultrasonic anemometer.',
         ],
+        images: [
+          {
+            src: '/images/young-81000-ultrasonic-anemometer.png',
+            alt: 'Young 81000 3-Axis Ultrasonic Anemometer and an Arduino board with an XBee wireless module. Image text: "Young 81000 3-Axis Ultrasonic Anemometer. Reference wind speed/direction."',
+            width: 320,
+            height: 407,
+          },
+          {
+            src: '/images/drag-anemometer-concept.jpg',
+            alt: 'Drag Anemometer Concept diagram comparing two prototypes. Prototype 1: Simple Design, Low cost (~$75), showing photos of orthogonal flat panels mounted on a pole and Prototype Electronics (green PCB inside enclosure). Prototype 2 - Work in Progress: CAD model and outdoor photo of a cylindrical drag-body anemometer mounted on a pole.',
+            width: 960,
+            height: 540,
+          },
+        ],
       },
       {
         heading: 'Validation Results & Sensor Diagnostics',
         bullets: [
           'Analyzed field time series in RStudio, MATLAB, and Windrose, achieving Adj. R² = 0.946 on 10-minute wind-speed averages (up from 0.806 at 6-second intervals).',
           'Diagnosed sharp-edge asymmetrical pressure-drag direction errors above 2 m/s and solar-induced load-cell zero-drift under uneven heating, establishing radiation-shading criteria; presented at A&WMA 2022.',
+        ],
+        images: [
+          {
+            src: '/images/results-wind-speed.jpg',
+            alt: 'Results - Wind Speed slide showing two scatter plots with regression lines. Left plot: "Strain gauge force vs Wind Speed (6-second average)", Adj R2 = 0.80609, Intercept = 1.5259, Slope = 23.288. Right plot: "Strain gauge force vs Wind Speed (10-min average)", Adj R2 = 0.94622, Intercept = -1.3539, Slope = 25.754.',
+            width: 960,
+            height: 540,
+          },
+          {
+            src: '/images/results-wind-speed-direction.jpg',
+            alt: 'Results: Wind Speed + Direction slide comparing two wind rose plots. Left: "Young 81000 Ultrasonic Anemometer" with speed legend ranges 3-4, 4-5, 5-6, and 6+. Right: "Prototype 1 (Orthogonal Panels)" with legend ranges 60-80, 80-100, and 100+. Both show predominant wind direction from the north (0 degrees) and a secondary lobe from the west (270 degrees).',
+            width: 960,
+            height: 540,
+          },
         ],
       },
     ],
@@ -252,17 +292,12 @@ export const caseStudies: CaseStudy[] = [
           'Compiled technical audit findings supporting $10 million in campus-wide LED upgrade proposals.',
         ],
       },
-      {
-        heading: 'Systems & Sustainability Perspective',
-        subtitle:
-          'Connects building-level energy benchmarking and capital retrofit planning to institutional decarbonization and long-term operational efficiency.',
-      },
     ],
   },
   {
-    slug: 'autonomous-fire-safety-rover',
+    slug: 'civilian-acquirer-for-fire-safety',
     index: '04',
-    title: 'Autonomous Fire-Safety Reconnaissance Rover (CAFS)',
+    title: 'Civilian Acquirer for Fire Safety (CAFS)',
     period: '2018 – 2019',
     context: 'Pittsburg State University · B.S. Senior Thesis',
     badge: 'B.S. Thesis',
@@ -280,6 +315,14 @@ export const caseStudies: CaseStudy[] = [
         bullets: [
           'Co-designed a custom multi-rail (3.3 V / 5 V / 9 V) PCB integrating three Microchip PIC18 microcontrollers (PIC18F4515, PIC18F66J15, PIC18F2520) within a 3.13 Ah rechargeable battery budget.',
           'Combined 16 ultrasonic transducers (40 kHz MA40S4S/R with LM324 op-amp and KA339 comparator conditioning), MFRC522 SPI floor-tag navigation, a ThingMagic M6E-Nano UHF occupant RFID reader (~10 ft range), A4988 stepper drives, and DNT24PA 2.4 GHz wireless telemetry.',
+        ],
+        images: [
+          {
+            src: '/images/autonomous-rover-blueprint-drawing.jpg',
+            alt: 'Civilian Acquirer for Fire Safety Mechanical Drawing Outside Shell, Version 2 (Development, created by Marcus Allen, 12/6/2018, Sheet 1/2). Shows front, side, and top orthographic projections plus a 3D shaded rendering of the conical rover shell with callouts for Locational Sensors, Counting RFID Reader, and Tank Style Treads. Key dimensions include base diameter 290, top diameter 114.49, and slant height 175.51.',
+            width: 717,
+            height: 507,
+          },
         ],
       },
       {

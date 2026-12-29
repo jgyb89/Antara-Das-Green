@@ -53,7 +53,11 @@ const { study } = Astro.props;
       {study.sections.map((section) => (
         <section class="subsection">
           <h2>{section.heading}</h2>
-          {section.subtitle && <p class="lead-prose">{section.subtitle}</p>}
+          {section.subtitle && (
+            <p class="lead-prose">
+              {section.subtitleBold ? <strong>{section.subtitle}</strong> : section.subtitle}
+            </p>
+          )}
           {section.blocks ? (
             <div class="case-blocks">
               {section.blocks.map((block) => (
@@ -92,6 +96,37 @@ const { study } = Astro.props;
                 ))}
               </ul>
             )
+          )}
+          {section.images && section.images.length > 0 && (
+            <div class="case-figure-row">
+              {section.images.map((img) => {
+                const ratio =
+                  img.width && img.height ? img.width / img.height : undefined;
+                return (
+                  <figure
+                    class="case-figure case-figure--row"
+                    style={ratio ? `--aspect: ${ratio};` : undefined}
+                  >
+                    <button
+                      type="button"
+                      class="case-figure-trigger"
+                      data-lightbox-src={img.src}
+                      data-lightbox-alt={img.alt}
+                      aria-label={`Enlarge image: ${img.alt}`}
+                    >
+                      <img
+                        src={img.src}
+                        alt={img.alt}
+                        width={img.width}
+                        height={img.height}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </button>
+                  </figure>
+                );
+              })}
+            </div>
           )}
         </section>
       ))}
