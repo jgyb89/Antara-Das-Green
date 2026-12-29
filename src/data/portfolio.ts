@@ -14,6 +14,7 @@ export interface CaseStudyBlock {
 
 export interface CaseStudySection {
   heading: string;
+  subtitle?: string;
   bullets?: string[];
   blocks?: CaseStudyBlock[];
 }
@@ -149,9 +150,8 @@ export const caseStudies: CaseStudy[] = [
     sections: [
       {
         heading: 'Research Question',
-        bullets: [
+        subtitle:
           'Do EVs depreciate faster, slower, or similarly to ICEVs in the U.S. used car market?',
-        ],
       },
       {
         heading: 'Research Objective & Dataset',
@@ -203,14 +203,13 @@ export const caseStudies: CaseStudy[] = [
     context: 'UC Davis Air Quality Research Center',
     badge: 'A&WMA 2022',
     summary:
-      'Zero-moving-parts strain-gauge drag anemometer (~$75 BOM) with analog band-pass filtering, Arduino/Zigbee telemetry, and R/MATLAB field validation (Adj. R² = 0.946).',
+      'Zero-moving-parts strain-gauge drag anemometer (~$75 BOM) with analog band-pass filtering, Arduino/Zigbee telemetry, and R/MATLAB field validation.',
     tags: ['Analog Filter Design', 'Arduino & Zigbee', 'R & MATLAB', 'Field Instrumentation'],
     sections: [
       {
-        heading: 'Monitoring Motivation (U.S. EPA IMPROVE Network)',
-        bullets: [
+        heading: 'Monitoring Motivation',
+        subtitle:
           'Designed for the ~160-site IMPROVE Class 1 air-quality network, where off-site wind data limits HYSPLIT pollutant source apportionment and harsh remote climates require low-cost, biannual-maintenance hardware.',
-        ],
       },
       {
         heading: 'Hardware, Signal Conditioning & Field Setup',
@@ -255,9 +254,8 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         heading: 'Systems & Sustainability Perspective',
-        bullets: [
+        subtitle:
           'Connects building-level energy benchmarking and capital retrofit planning to institutional decarbonization and long-term operational efficiency.',
-        ],
       },
     ],
   },
@@ -274,9 +272,8 @@ export const caseStudies: CaseStudy[] = [
     sections: [
       {
         heading: 'System Objective',
-        bullets: [
+        subtitle:
           'Co-developed an autonomous firefighter-assistance rover (Civilian Acquirer for Fire Safety) triggered by building fire alarms to map accessible corridors and report room-level occupant counts to incoming responders.',
-        ],
       },
       {
         heading: 'Multi-MCU PCB & Sensor Architecture',
@@ -287,9 +284,8 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         heading: 'Embedded Navigation & Qualification',
-        bullets: [
+        subtitle:
           'Implemented embedded C wall-following and obstacle-avoidance routines and executed structured qualification tests across RFID waypoint tracking, occupant tag counting, debris avoidance, and blocked-path reporting.',
-        ],
       },
     ],
   },

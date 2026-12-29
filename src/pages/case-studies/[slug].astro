@@ -53,6 +53,7 @@ const { study } = Astro.props;
       {study.sections.map((section) => (
         <section class="subsection">
           <h2>{section.heading}</h2>
+          {section.subtitle && <p class="lead-prose">{section.subtitle}</p>}
           {section.blocks ? (
             <div class="case-blocks">
               {section.blocks.map((block) => (
@@ -84,11 +85,13 @@ const { study } = Astro.props;
               ))}
             </div>
           ) : (
-            <ul class="bullet-list">
-              {section.bullets?.map((bullet) => (
-                <li>{bullet}</li>
-              ))}
-            </ul>
+            section.bullets && (
+              <ul class="bullet-list">
+                {section.bullets.map((bullet) => (
+                  <li>{bullet}</li>
+                ))}
+              </ul>
+            )
           )}
         </section>
       ))}
