@@ -4,9 +4,18 @@ export interface ResearchThread {
   description: string;
 }
 
+export interface CaseStudyBlock {
+  image?: {
+    src: string;
+    alt: string;
+  };
+  bullets: string[];
+}
+
 export interface CaseStudySection {
   heading: string;
-  bullets: string[];
+  bullets?: string[];
+  blocks?: CaseStudyBlock[];
 }
 
 export interface CaseStudy {
@@ -126,7 +135,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'used-ev-tco-modeling',
     index: '01',
-    title: 'Used Electric Vehicle Depreciation & 17-City TCO Modeling',
+    title: 'Depreciation Dynamics of Electric vs. Internal Combustion Engine Vehicles in the U.S. Car Market',
     period: 'Dec 2022 – Apr 2025',
     context: 'Center for Sustainable Systems, University of Michigan',
     badge: 'ERL 2026',
@@ -139,7 +148,13 @@ export const caseStudies: CaseStudy[] = [
     },
     sections: [
       {
-        heading: 'Empirical Question & Dataset',
+        heading: 'Research Question',
+        bullets: [
+          'Do EVs depreciate faster, slower, or similarly to ICEVs in the U.S. used car market?',
+        ],
+      },
+      {
+        heading: 'Research Objective & Dataset',
         bullets: [
           'Investigated secondary-market affordability and depreciation dynamics of pre-owned electric versus gasoline vehicles using 260,000 publicly available U.S. vehicle listings.',
           'Spanned multiple vehicle classes, powertrains, and 17 U.S. metropolitan regions to capture climate, electricity/fuel tariff, and market variation.',
@@ -154,8 +169,28 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         heading: 'Outcome',
-        bullets: [
-          'Co-authored peer-reviewed study published in Environmental Research Letters (2026), informing equitable electrification and secondary EV market analysis.',
+        blocks: [
+          {
+            image: {
+              src: '/images/depreciation-pattern-of-sedans.png',
+              alt: 'Depreciation Pattern of Sedans showing retention rate over vehicle age (1–15 years) for electric, gas, hybrid, and PHEV fuel types.',
+            },
+            bullets: [
+              'Battery electric vehicles depreciate faster than gasoline powered vehicles.',
+              'In other words, BEVs tend to show lower retention rate than ICEVs.',
+              'BEVs reaches it’s 50% value shortly before they turn 6yo, ICEVs reach that point at about 7 years. PHEVs and HEVs reach that at 7.5 years.',
+            ],
+          },
+          {
+            image: {
+              src: '/images/vehicle-depreciation-curves-by-type.png',
+              alt: 'Vehicle Depreciation Curves by Type comparing retention rate across vehicle age (1–15 years) for sedan, pickup, and SUV powertrains.',
+            },
+            bullets: [
+              'Similarly, for Sedans, Pick-up Trucks, and SUVs, electric-powered vehicles showed value retention rate lower than gasoline or diesel powered vehicles.',
+              'BEVs retention rate was lower compared to HEVs and PHEVs as well.',
+            ],
+          },
         ],
       },
     ],

@@ -934,6 +934,101 @@
     line-height: 1.05;
   }
 
+  .case-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .case-block {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .case-figure {
+    margin: 0;
+    inline-size: 75%;
+    padding: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .case-figure-trigger {
+    display: block;
+    inline-size: 100%;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: 0;
+    cursor: zoom-in;
+  }
+
+  .case-figure-trigger:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 4px;
+  }
+
+  .case-figure img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .lightbox {
+    padding: 1rem;
+    max-inline-size: min(92vw, 72rem);
+    max-block-size: 92vh;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+    overflow: visible;
+  }
+
+  .lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lightbox::backdrop {
+    background: rgba(18, 19, 17, 0.78);
+    backdrop-filter: blur(2px);
+  }
+
+  .lightbox-img {
+    display: block;
+    max-inline-size: 100%;
+    max-block-size: calc(92vh - 2rem);
+    inline-size: auto;
+    block-size: auto;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    inset-block-start: -0.9rem;
+    inset-inline-end: -0.9rem;
+    inline-size: 2rem;
+    block-size: 2rem;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    background: var(--color-surface-elevated);
+    color: var(--color-ink);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .lightbox-close:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
   .meta-dl {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

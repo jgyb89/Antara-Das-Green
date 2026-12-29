@@ -53,17 +53,49 @@ const { study } = Astro.props;
       {study.sections.map((section) => (
         <section class="subsection">
           <h2>{section.heading}</h2>
-          <ul class="bullet-list">
-            {section.bullets.map((bullet) => (
-              <li>{bullet}</li>
-            ))}
-          </ul>
+          {section.blocks ? (
+            <div class="case-blocks">
+              {section.blocks.map((block) => (
+                <div class="case-block">
+                  {block.image && (
+                    <figure class="case-figure">
+                      <button
+                        type="button"
+                        class="case-figure-trigger"
+                        data-lightbox-src={block.image.src}
+                        data-lightbox-alt={block.image.alt}
+                        aria-label={`Enlarge image: ${block.image.alt}`}
+                      >
+                        <img
+                          src={block.image.src}
+                          alt={block.image.alt}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </button>
+                    </figure>
+                  )}
+                  <ul class="bullet-list">
+                    {block.bullets.map((bullet) => (
+                      <li>{bullet}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <ul class="bullet-list">
+              {section.bullets?.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          )}
         </section>
       ))}
 
       {study.artifactLink && (
         <section class="subsection">
-          <h2>Published Artifact</h2>
+          <h2>Published Journal</h2>
           <p class="publication-doi">
             <a href={study.artifactLink.href} target="_blank" rel="noopener noreferrer">
               {study.artifactLink.label} <span aria-hidden="true">↗</span>
@@ -79,4 +111,49 @@ const { study } = Astro.props;
       </p>
     </div>
   </article>
+
+  <dialog class="lightbox" id="image-lightbox" aria-label="Enlarged image preview">
+    <button
+      type="button"
+      class="lightbox-close"
+      aria-label="Close image preview"
+      autofocus
+    >
+      ×
+    </button>
+    <img class="lightbox-img" alt="" />
+  </dialog>
+
+  <script>
+    const dialog = document.getElementById('image-lightbox') as HTMLDialogElement | null;
+    const lightboxImg = dialog?.querySelector<HTMLImageElement>('.lightbox-img');
+    const closeBtn = dialog?.querySelector<HTMLButtonElement>('.lightbox-close');
+
+    if (dialog && lightboxImg && closeBtn) {
+      document.querySelectorAll<HTMLButtonElement>('.case-figure-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const src = trigger.dataset.lightboxSrc ?? '';
+          const alt = trigger.dataset.lightboxAlt ?? '';
+          lightboxImg.src = src;
+          lightboxImg.alt = alt;
+          dialog.showModal();
+        });
+      });
+
+      closeBtn.addEventListener('click', () => {
+        dialog.close();
+      });
+
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) {
+          dialog.close();
+        }
+      });
+
+      dialog.addEventListener('close', () => {
+        lightboxImg.removeAttribute('src');
+        lightboxImg.alt = '';
+      });
+    }
+  </script>
 </Layout>
